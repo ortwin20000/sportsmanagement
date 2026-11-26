@@ -47,7 +47,7 @@ $myGroups = Access::getGroupsByUser(Factory::getUser()->get('id'), false);
         <div class="btn-group pull-right hidden-phone">
             <label for="limit"
                    class="element-invisible"><?php echo Text::_('JFIELD_PLG_SEARCH_SEARCHLIMIT_DESC'); ?></label>
-			<?php echo $this->pagination->getLimitBox(); ?>
+			<?php //echo $this->pagination->getLimitBox(); ?>
         </div>
 		<?php
 		$colspan = ($this->projectws->allow_add_time) ? 21 : 20;

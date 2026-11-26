@@ -43,7 +43,9 @@ class sportsmanagementModelMatches extends JSMModelList
 			'mc.match_number',
 			'mc.match_date',
 			'mc.id',
-			'mc.ordering'
+			'mc.ordering',
+            'mc.state',
+            'mc.roundcode'
 		);
 		parent::__construct($config);
 		$getDBConnection = sportsmanagementHelper::getDBConnection();
@@ -298,7 +300,8 @@ $app->enqueueMessage(Text::sprintf('COM_SPORTSMANAGEMENT_FILE_ERROR_FUNCTION_FAI
 		$list = $this->getUserStateFromRequest($this->context . '.list', 'list', array(), 'array');
 
 $this->setState('filter.search', $this->getUserStateFromRequest($this->context . '.filter.search', 'filter_search', '', 'string'));
-$this->setState('filter.state', $this->getUserStateFromRequest($this->context . '.filter.state', 'filter_published', '', 'string'));
+$this->setState('filter.match_number', $this->getUserStateFromRequest($this->context . '.filter.match_number', 'filter_match_number', '', 'int'));
+$this->setState('filter.state', $this->getUserStateFromRequest($this->context . '.filter.state', 'filter_state', '', 'string'));
 $this->setState('list.limit', $this->getUserStateFromRequest($this->context . '.list.limit', 'limit', $this->jsmapp->get('list_limit'), 'int'));
 $this->setState('list.start', $this->getUserStateFromRequest($this->context . '.limitstart', 'limitstart', 0, 'int'));
 $this->setState('filter.division', $this->getUserStateFromRequest($this->context . '.filter.division', 'filter_division', 0, 'int'));
@@ -385,6 +388,11 @@ $orderCol = $this->getUserStateFromRequest($this->context . '.filter_order', 'fi
 			$query->where(' mc.round_id = ' . $this->_rid);
 		}
 
+        if ($this->getState('filter.search'))
+		{
+			$query->where(' mc.match_number LIKE ' . $this->jsmdb->Quote('%' . $this->getState('filter.search') . '%'));
+		}
+
 		if ($this->_projectteam)
 		{
 			$query->where('( mc.projectteam1_id = ' . $this->_projectteam . ' OR mc.projectteam2_id = ' . $this->_projectteam . ' )');
@@ -393,6 +401,16 @@ $orderCol = $this->getUserStateFromRequest($this->context . '.filter_order', 'fi
 		if ($this->getState('filter.division'))
 		{
 			$query->where(' divhome.id = ' . $this->_db->Quote($this->getState('filter.division')));
+		}
+
+        if ( $this->getState('filter.match_number') == 1 )
+		{
+$query->where(' mc.match_number IS NULL '  );
+        }
+
+        if (is_numeric($this->getState('filter.state')))
+		{
+			$query->where('mc.published = ' . $this->getState('filter.state'));
 		}
 
 		$query->order(

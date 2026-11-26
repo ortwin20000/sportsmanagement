@@ -196,12 +196,14 @@ class sportsmanagementModelTeamInfo extends BaseDatabaseModel
 			$query->select('t.extended AS teamextended, t.picture AS team_picture, pt.picture AS projectteam_picture,pt.cr_picture AS cr_projectteam_picture, c.*');
 			$query->select('CONCAT_WS( \':\', t.id, t.alias ) AS slug ');
 			$query->select('pt.id as projectteamid, t.notes as teamnotes');
+
 			$query->from('#__sportsmanagement_team t ');
 			$query->join('LEFT', '#__sportsmanagement_club c ON t.club_id = c.id ');
 			$query->join('INNER', '#__sportsmanagement_season_team_id AS st ON st.team_id = t.id');
 			$query->join('INNER', '#__sportsmanagement_project_team pt ON pt.team_id = st.id ');
 
 			$query->where('pt.project_id = ' . self::$projectid);
+            $query->where('pt.is_in_score = 1');
 
 			if (self::$projectteamid > 0)
 			{
@@ -211,6 +213,7 @@ class sportsmanagementModelTeamInfo extends BaseDatabaseModel
 			{
 				$query->where('t.id = ' . self::$teamid);
 			}
+
 
 			try
 			{
@@ -288,29 +291,30 @@ class sportsmanagementModelTeamInfo extends BaseDatabaseModel
 		$query->clear();
 		$query->select('pt.id as ptid, pt.team_id as season_team_id, pt.picture, pt.info, pt.project_id AS projectid');
         if ( ComponentHelper::getParams('com_sportsmanagement')->get('force_ranking_cache', 0) )
-			{
-			 $query->select('pt.cache_points_finally as points_finally,
-             pt.cache_neg_points_finally as neg_points_finally,
-             pt.finaltablerank,
-             pt.champion,
-             pt.cache_matches_finally as matches_finally,
-             pt.cache_won_finally as won_finally,
-             pt.cache_draws_finally as draws_finally,
-             pt.cache_lost_finally as lost_finally,
-             pt.cache_homegoals_finally as homegoals_finally,
-             pt.cache_guestgoals_finally as guestgoals_finally');
-			}
-			else
-			{
+		{
+		$query->select('pt.cache_points_finally as points_finally,
+        pt.cache_neg_points_finally as neg_points_finally,
+        pt.finaltablerank,
+        pt.champion,
+        pt.cache_matches_finally as matches_finally,
+        pt.cache_won_finally as won_finally,
+        pt.cache_draws_finally as draws_finally,
+        pt.cache_lost_finally as lost_finally,
+        pt.cache_homegoals_finally as homegoals_finally,
+        pt.cache_guestgoals_finally as guestgoals_finally');
+		}
+		else
+		{
 		$query->select('pt.points_finally,pt.neg_points_finally,pt.finaltablerank,pt.champion,pt.matches_finally,pt.won_finally,pt.draws_finally,pt.lost_finally,pt.homegoals_finally,pt.guestgoals_finally');
         }
-		$query->select('p.name as projectname,p.season_id,p.current_round, pt.division_id');
+		$query->select('p.name as projectname,p.season_id,p.current_round, pt.division_id, p.project_type');
 		$query->select('s.name as season');
 		$query->select('t.id as team_id');
 		$query->select('st.picture as season_picture');
 		$query->select('l.name as league, t.extended as teamextended, l.country as leaguecountry');
 		$query->select('CONCAT_WS( \':\', p.id, p.alias ) AS project_slug');
 		$query->select('CONCAT_WS( \':\', t.id, t.alias ) AS team_slug');
+
 		$query->from('#__sportsmanagement_project_team AS pt ');
 		$query->join('INNER', '#__sportsmanagement_season_team_id AS st ON st.id = pt.team_id');
 		$query->join('INNER', '#__sportsmanagement_team AS t ON t.id = st.team_id ');
@@ -333,6 +337,7 @@ class sportsmanagementModelTeamInfo extends BaseDatabaseModel
 				$query->where('t.id = ' . self::$teamid);
 			}
 		}
+        $query->where('pt.is_in_score = 1');
 
 		$query->order('s.name ' . $season_ordering . ', p.name' );
 
@@ -341,7 +346,7 @@ class sportsmanagementModelTeamInfo extends BaseDatabaseModel
 
 if ( Factory::getConfig()->get('debug') )
 {
-	$app->enqueueMessage(Text::_(__METHOD__.' '.__LINE__.' data <pre>'.print_r($query->dump(),true).'</pre>'  ), ''); 
+	$app->enqueueMessage(Text::_(__METHOD__.' '.__LINE__.' data <pre>'.print_r($query->dump(),true).'</pre>'  ), '');
 	$app->enqueueMessage(Text::_(__METHOD__.' '.__LINE__.' projectteamid <pre>'.print_r(self::$projectteamid,true).'</pre>'  ), '');
 	$app->enqueueMessage(Text::_(__METHOD__.' '.__LINE__.' teamid <pre>'.print_r(self::$teamid,true).'</pre>'  ), '');
 }
@@ -359,13 +364,13 @@ if ( Factory::getConfig()->get('debug') )
 			{
 			/** noch nicht freigeschaltet */
 			$seasons[$k]->rank          = $season->finaltablerank;
-          		$seasons[$k]->games          = $season->matches_finally;
-          		$seasons[$k]->playercnt      = self::getPlayerCount($season->projectid, $season->ptid, $season->season_id, 1);
+       		$seasons[$k]->games          = $season->matches_finally;
+       		$seasons[$k]->playercnt      = self::getPlayerCount($season->projectid, $season->ptid, $season->season_id, 1);
 			$seasons[$k]->playermeanage  = self::getPlayerMeanAge($season->projectid, $season->ptid, $season->season_id, 1);
 			$seasons[$k]->market_value   = self::getPlayerMarketValue($season->projectid, $season->ptid, $season->season_id, 1);
-          		$seasons[$k]->goals          = $season->homegoals_finally.':'.$season->guestgoals_finally;
-          		$seasons[$k]->series          = $season->won_finally.'/'.$season->draws_finally.'/'.$season->lost_finally;
-          		$seasons[$k]->points         = $season->points_finally;
+       		$seasons[$k]->goals          = $season->homegoals_finally.':'.$season->guestgoals_finally;
+       		$seasons[$k]->series          = $season->won_finally.'/'.$season->draws_finally.'/'.$season->lost_finally;
+       		$seasons[$k]->points         = $season->points_finally;
 			$seasons[$k]->leaguename     = self::getLeague($season->projectid);
 			$seasons[$k]->season_picture = $season->season_picture;
 			$seasons[$k]->ptid           = $season->ptid;

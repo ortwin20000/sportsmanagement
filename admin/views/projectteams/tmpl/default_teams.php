@@ -237,6 +237,8 @@ $optteams = ' allowClear: true,
             </th>
             <th>
 				<?php echo HTMLHelper::_('grid.sort', 'TID', 'st.team_id', $this->sortDirection, $this->sortColumn); ?>
+                <br />
+                <?php echo Text::_('CID'); ?>
             </th>
             <th>
 				<?php echo HTMLHelper::_('grid.sort', 'JGRID_HEADING_ID', 'tl.id', $this->sortDirection, $this->sortColumn); ?>
@@ -585,7 +587,7 @@ if ( $this->modelclub->getuserextrafieldvalue((int) $this->item->club_id,'soccer
 							$this->lists['divisions'],
 							'division_id' . $this->item->id,
 							$inputappend . 'class="form-control form-control-inline" size="1" onchange="document.getElementById(\'cb' .
-							$i . '\').checked=true"' . $append,
+							$this->count_i . '\').checked=true"' . $append,
 							'value', 'text', $this->item->division_id
 						);
 						?>

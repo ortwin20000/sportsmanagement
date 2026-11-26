@@ -313,11 +313,16 @@ $db->disconnect(); // See: http://api.joomla.org/cms-3/classes/JDatabaseDriver.h
 				$query->select('CONCAT_WS( \':\', s.id, s.alias ) AS season_slug');
 				$query->select('CONCAT_WS( \':\', r.id, r.alias ) AS round_slug');
 				$query->select('l.cr_picture as cr_leaguepicture,l.champions_complete');
+                $query->select('asso.name as assoname');
 				$query->from('#__sportsmanagement_project AS p ');
 				$query->join('INNER', '#__sportsmanagement_sports_type AS st ON p.sports_type_id = st.id ');
 				$query->join('LEFT', '#__sportsmanagement_league AS l ON p.league_id = l.id ');
 				$query->join('LEFT', '#__sportsmanagement_season AS s ON p.season_id = s.id ');
 				$query->join('LEFT', '#__sportsmanagement_round AS r ON p.current_round = r.id ');
+
+                $query->join('LEFT', '#__sportsmanagement_associations AS asso ON l.associations = asso.id ');
+
+
 				$query->where('p.id = ' . (int) self::$projectid);
 try{
 				$db->setQuery($query, 0, 1);
@@ -449,6 +454,7 @@ try{
 		$query   = $db->getQuery(true);
 		$result  = '';
 		$project = self::getProject($cfg_which_database, __METHOD__);
+        $project->auto_time = $project->auto_time ? $project->auto_time : 7200 ;
 
 		if (!self::$_current_round && $project)
 		{
@@ -501,7 +507,8 @@ try{
 		{
 	$app->enqueueMessage(Text::sprintf('COM_SPORTSMANAGEMENT_DATABASE_ERROR_FUNCTION_FAILED', $e->getCode(), $e->getMessage()), 'notice');
    $app->enqueueMessage(Text::sprintf('COM_SPORTSMANAGEMENT_FILE_ERROR_FUNCTION_FAILED', __FILE__, __LINE__), 'notice');
-
+//$app->enqueueMessage(Text::_(__METHOD__.' '.__LINE__.' data <pre>'.print_r($query->dump(),true).'</pre>'  ), '');
+//$app->enqueueMessage(Text::_(__METHOD__.' '.__LINE__.' current_round_auto <pre>'.print_r($project->current_round_auto,true).'</pre>'  ), '');
 		}
 
 			// If result is empty, it probably means either this is not started, either this is over, depending on the mode.
@@ -1053,6 +1060,9 @@ try{
 		$query->join('LEFT', ' #__sportsmanagement_playground plg ON plg.id = tl.standard_playground ');
 		$query->join('LEFT', ' #__sportsmanagement_project AS p ON p.id = tl.project_id ');
 		$query->where('tl.project_id = ' . (int) self::$projectid);
+        $query->where('tl.is_in_score = 1' );
+
+
 try{
 		$db->setQuery($query);
 
