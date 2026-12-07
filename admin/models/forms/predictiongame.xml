@@ -229,6 +229,7 @@ description="COM_SPORTSMANAGEMENT_SETTINGS_USE_JOOMLA_DATABASE_DESC">
 <field name="s"
 task="seasons"
 type="dependsql"
+multiple="false"
 depends="cfg_which_database"
 value_field="cfg_which_database"
 key_field="season_id"

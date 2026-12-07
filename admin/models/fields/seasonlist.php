@@ -91,7 +91,7 @@ class JFormFieldseasonlist extends FormField
         break;
         }
 
-        $attribs   .= ' class="form-select select2-container"';
+        $attribs   .= ' class="'.$this->fieldname.' form-select select2-container"';
         if ($v = $this->element['size'])
         {
             $attribs .= ' size="' . $v . '"';
@@ -174,16 +174,16 @@ $opt = ' allowClear: true,
 
 if (version_compare( substr(JVERSION, 0, 3), '5.0', 'ge'))
 {
-$html[] = HTMLHelper::_('formbehavior.chosen', '.'.$this->fieldname, $opt);
+$html[] = HTMLHelper::_('formbehavior.chosen', '.'.$this->fieldname);
 }
 else
 {
-$html[] = HTMLHelper::_('formbehavior2.select2', '.'.$this->fieldname, $opt);
+$html[] = HTMLHelper::_('formbehavior2.select2', '.'.$this->fieldname);
 }
 
     $html[] = HTMLHelper::_(
                 'select.genericlist', $options, $this->name,
-                'style="width:225px;" class="'.$this->fieldname.'  " size="1"' . $attribs, 'value', 'text', $this->value
+                'style="width:225px;" size="1"' . $attribs, 'value', 'text', $this->value
             );
 
 

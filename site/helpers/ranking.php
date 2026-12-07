@@ -285,8 +285,8 @@ In that case, $data wont be affected
 
 			if ($sports_type_name == 'COM_SPORTSMANAGEMENT_ST_FAUSTBALL')
 			{
-				$balls1 = array_sum(explode(';',$match->ls1));
-				$balls2 = array_sum(explode(';',$match->ls2));
+				$balls1 = array_sum(array_map(function($v) { return $v === '' ? 0 : (int)$v; }, explode(';',$match->ls1)));
+				$balls2 = array_sum(array_map(function($v) { return $v === '' ? 0 : (int)$v; }, explode(';',$match->ls2)));
 			}
 			
 			$home->cnt_matches++;

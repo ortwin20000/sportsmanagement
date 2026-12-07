@@ -200,6 +200,7 @@ landesverbaende zum ausgewaehlten land
  <field
 			name="associations"
 			type="dependsql" 
+			multiple="false"
       size="10"
       
       depends="country"
@@ -242,6 +243,7 @@ label="COM_SPORTSMANAGEMENT_TABS_REQUEST"
 		<field
 			name="agegroup_id"
 			type="dependsql"
+			multiple="false"
 			depends="sports_type_id"
 			task="personagegroupoptions" 
       size="10"

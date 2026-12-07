@@ -69,6 +69,7 @@ onchange="this.form.submit();">
 <field  
 name="search_league"
 type="dependsql"
+multiple="false"
 default="0"
 size="1"
 depends="search_nation" 

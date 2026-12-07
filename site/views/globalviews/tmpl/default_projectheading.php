@@ -157,8 +157,9 @@ $ausgabe .= '</tr>';
 						<td>
 
 							<?PHP
-							//if (!sportsmanagementHelper::existPicture($this->project->sport_type_picture))
-							if (!curl_init(COM_SPORTSMANAGEMENT_PICTURE_SERVER . $this->project->sport_type_picture))
+							$sportTypePictureUrl = COM_SPORTSMANAGEMENT_PICTURE_SERVER . $this->project->sport_type_picture;
+							$headers = @get_headers($sportTypePictureUrl);
+							if (!$headers || strpos($headers[0], '200') === false)
 							{
 								$this->project->sport_type_picture = sportsmanagementHelper::getDefaultPlaceholder("clublogobig");
 							}
@@ -196,8 +197,9 @@ $ausgabe .= '</tr>';
 
 
 							<?php
-							//if (!sportsmanagementHelper::existPicture($picture))
-							if (!curl_init(COM_SPORTSMANAGEMENT_PICTURE_SERVER . $picture))
+							$pictureUrl = COM_SPORTSMANAGEMENT_PICTURE_SERVER . $picture;
+							$headers = @get_headers($pictureUrl);
+							if (!$headers || strpos($headers[0], '200') === false)
 							{
 								$picture = sportsmanagementHelper::getDefaultPlaceholder("clublogobig");
 							}

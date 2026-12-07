@@ -55,4 +55,34 @@ class JFormFieldGCalendar extends \JFormFieldList
 		return $options;
 	}
 
+	protected function getInput()
+	{
+    // Setup variables for display.
+		$options = $this->getOptions();
+		$html = array();
+
+		if (version_compare( substr(JVERSION, 0, 3), '5.0', 'ge'))
+		{
+			$html[] = HTMLHelper::_('formbehavior.chosen', '.'.$this->fieldname);
+		}
+		else
+		{
+			$html[] = HTMLHelper::_('formbehavior2.select2', '.'.$this->fieldname);
+		}
+
+	    $html[] = HTMLHelper::_(
+			'select.genericlist', $options, $this->name,
+			'style="width:225px;" class="'.$this->fieldname.' form-select " size="1"', 'value', 'text', $this->value
+		);
+
+
+
+    return implode("\n", $html);
+
+
+
+
+
+
+    }
 }

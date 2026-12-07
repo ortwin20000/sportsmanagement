@@ -132,6 +132,7 @@ description="COM_SPORTSMANAGEMENT_GLOBAL_PERSON_ART_DESC">
 <field
 name="person_id1"
 type="dependsql"
+multiple="false"
 depends="person_art"
 task="personlistoptionsprojectteam" 
 class="inputbox"
@@ -147,6 +148,7 @@ description="COM_SPORTSMANAGEMENT_ADMIN_PERSON_1_DESC"
 <field
 name="person_id2"
 type="dependsql"
+multiple="false"
 depends="person_art"
 task="personlistoptionsprojectteam"
 class="inputbox"

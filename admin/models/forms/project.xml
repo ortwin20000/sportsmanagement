@@ -375,6 +375,7 @@ filter="unset"
 			<field
 				name="agegroup_id"
 				type="dependsql"
+				multiple="false"
 				depends="sports_type_id"
 				task="personagegroupoptions" 
 				size="10"
