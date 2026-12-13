@@ -86,6 +86,12 @@ class sportsmanagementViewScoresheet extends sportsmanagementView
 		$pdf->Load($fields, true); // Second parameter: false if field values are in ISO-8859-1, true if UTF-8
 		$pdf->Merge();
 		ob_end_clean();
-		$pdf->Output();
+		while (ob_get_level() > 0)
+		{
+			ob_end_clean();
+		}
+
+ 		$pdf->Output();
+		\Joomla\CMS\Factory::getApplication()->close();
 	}
 }
