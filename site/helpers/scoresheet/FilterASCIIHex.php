@@ -41,7 +41,7 @@ class FilterASCIIHex
      *Encodes a binary string to its hexadecimal representation
      *
      * @internal same as bin2hex
-     * @internal  dechex(ord($str{$i})); is buggy because for hex value of 0-15 heading 0 is missing! Using sprintf() to get it right.
+     * @internal  dechex(ord($str[$i])); is buggy because for hex value of 0-15 heading 0 is missing! Using sprintf() to get it right.
      * @param string $str a binary string
      * @return string hex the hexified string
      **/
@@ -51,7 +51,7 @@ class FilterASCIIHex
         $hex = "";
         $i = 0;
         do {
-            $hex .= sprintf("%02x", ord($str{$i}));
+            $hex .= sprintf("%02x", ord($str[$i]));
             $i++;
         } while ($i < strlen($str));
         return $hex;
