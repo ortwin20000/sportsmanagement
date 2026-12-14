@@ -55,21 +55,29 @@ class sportsmanagementViewScoresheet extends sportsmanagementView
 			'MannschaftA'    => $this->match[0]->team1_name,
 			'MannschaftB'    => $this->match[0]->team2_name,
 			'Schiedsrichter' => $this->match[0]->referee,
-			'Anschreiber'    => '',
-			'Linienrichter1' => '',
-			'Linienrichter2' => ''
+			//'Anschreiber'    => '',
+			//'Linienrichter1' => '',
+			//'Linienrichter2' => ''
 		);
 
 		foreach ($this->teamplayer1 AS $key => $player)
 		{
+			if ($key == 8) {
+				break;
+			}
 			$position                             = $key + 1;
+			$fields['NrA' . $position]       = $player->jerseynumber > 0 ? $player->jerseynumber : "";
 			$fields['SpielerA' . $position]       = $player->lastname . ' ' . $player->firstname;
 			$fields['SpielernummerA' . $position] = $player->knvbnr;
 		}
 
 		foreach ($this->teamplayer2 AS $key => $player)
 		{
+			if ($key == 8) {
+				break;
+			}
 			$position                             = $key + 1;
+			$fields['NrB' . $position]       = $player->jerseynumber > 0 ? $player->jerseynumber : "";
 			$fields['SpielerB' . $position]       = $player->lastname . ' ' . $player->firstname;
 			$fields['SpielernummerB' . $position] = $player->knvbnr;
 		}
@@ -91,7 +99,7 @@ class sportsmanagementViewScoresheet extends sportsmanagementView
 			ob_end_clean();
 		}
 
- 		$pdf->Output();
+		$pdf->Output();
 		\Joomla\CMS\Factory::getApplication()->close();
 	}
 }
