@@ -247,7 +247,9 @@ $datum = date("Y-m-d", $timestamp_round);
         //Factory::getApplication()->enqueueMessage('<pre>'.print_r($projectteams,true).'</pre>', 'notice');
         $playground[]  = JHtmlSelect::option('0', Text::_('COM_SPORTSMANAGEMENT_GLOBAL_SELECT_PLAYGROUND'));
         $mdlPlayground      = BaseDatabaseModel::getInstance("Playgrounds", "sportsmanagementModel");
-        $res = $mdlPlayground->getPlaygrounds(true,$projectteams);
+		/** Faustball (fistball): alle Sportstaetten anbieten, bei allen anderen Sportarten nach Vereinen filtern */
+        $isFistball = ((string) ($this->projectws->sports_type_name ?? '') === 'COM_SPORTSMANAGEMENT_ST_FAUSTBALL');
+		$res = $mdlPlayground->getPlaygrounds(true, $isFistball ? array() : $projectteams);
         $this->playgrounds = array_merge($playground, $res);
 
         $this->document->addScript(Uri::base() . 'components/' . $option . '/assets/js/matches.js');

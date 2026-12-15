@@ -121,13 +121,21 @@ $this->jsmquery->select('p.picture as playgroundpicture');
 }
 
 $this->jsmquery->from('#__sportsmanagement_playground as p');
+if ( $team_id !== '' )
+{
 $this->jsmquery->join('LEFT', '#__sportsmanagement_club AS club ON club.standard_playground = p.id');
 $this->jsmquery->join('LEFT', '#__sportsmanagement_team AS team on team.club_id = club.id');
 $this->jsmquery->join('LEFT', '#__sportsmanagement_season_team_id AS steam on steam.team_id = team.id');
 $this->jsmquery->join('LEFT', '#__sportsmanagement_project_team AS pthome ON pthome.team_id = steam.id');
 $this->jsmquery->where('pthome.id IN ( ' . $team_id.' )');
-
-
+}
+ 
+        if ($picture)
+        {
+            $this->jsmquery->select('p.picture AS playgroundpicture');
+        }
+ 
+        $this->jsmquery->from('#__sportsmanagement_playground AS p');
         $this->jsmquery->order('text ASC');
 
         try
