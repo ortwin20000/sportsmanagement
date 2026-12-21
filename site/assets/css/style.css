@@ -9,7 +9,40 @@
   font-style: normal;
 }
 
-[class^="icon-"], [class*=" icon-"] {
+/* Nur die eigenen JSM-Icons verwenden icomoon. Joomla-Standardicons (icon-arrow-up-3,
+   icon-remove, icon-plus-sign ...) behalten Font Awesome. */
+.icon-bookmark,
+.icon-bulb,
+.icon-close,
+.icon-download,
+.icon-eye,
+.icon-facebook,
+.icon-file-download,
+.icon-google-drive,
+.icon-google-plus,
+.icon-home,
+.icon-like,
+.icon-mail,
+.icon-menu,
+.icon-more,
+.icon-new-window,
+.icon-next,
+.icon-notepad,
+.icon-pencil,
+.icon-previous,
+.icon-refresh,
+.icon-reply,
+.icon-reply-all,
+.icon-save,
+.icon-screen-rotation,
+.icon-search,
+.icon-send,
+.icon-settings,
+.icon-share,
+.icon-tag,
+.icon-twitter,
+.icon-warning,
+.icon-zoom-out {
   /* use !important to prevent issues with browser extensions that change fonts */
   font-family: 'icomoon' ;
   speak: none;
