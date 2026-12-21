@@ -59,11 +59,9 @@ sportsmanagementHelper::addTemplatePaths($templatesToLoad, $this);
                        value="<?php echo $this->escape($this->filter); ?>" class="inputbox"
                        onchange="document.getElementById('adminForm').submit();"/>
 
-                <button type="submit" class="btn" title=""><i
-                            class="icon-search"><?php echo Text::_('JGLOBAL_FILTER_BUTTON'); ?></i></button>
+                <button type="submit" class="btn" title=""><i class="icon-search"></i> <?php echo Text::_('JGLOBAL_FILTER_BUTTON'); ?></button>
                 <button type="button" class="btn" title=""
-                        onclick="document.id('filter_search').value='';this.form.submit();"><i
-                            class="icon-remove"><?php echo Text::_('JSEARCH_FILTER_CLEAR'); ?></i></button>
+                        onclick="document.id('filter_search').value='';this.form.submit();"><i class="icon-remove"></i> <?php echo Text::_('JSEARCH_FILTER_CLEAR'); ?></button>
 
                 <td nowrap='nowrap' align='right'><?php echo $this->lists['nation2'] . '&nbsp;&nbsp;'; ?></td>
                 <td align="center" colspan="4">
