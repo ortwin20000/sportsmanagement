@@ -47,6 +47,7 @@ class PHPCalendar
 	var $dayNames = array("S", "M", "T", "W", "T", "F", "S");
 	var $monthNames = array("January", "February", "March", "April", "May", "June",
 		"July", "August", "September", "October", "November", "December");
+	var $monthLink = ""; 
 	var $daysInMonth = array(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31);
 	var $modid = "";
 	var $ajax = 0;
@@ -162,7 +163,8 @@ class PHPCalendar
 
 		$daysInMonth     = $this->getDaysInMonth($month, $year);
 		$date            = getdate(mktime(12, 0, 0, $month, 1, $year));
-		$daysInLastMonth = $this->getDaysInMonth(($month - 1), $year);
+		$lastMonth       = $this->adjustDate($month - 1, $year); // im Jänner: Dezember des Vorjahres
+		$daysInLastMonth = $this->getDaysInMonth($lastMonth[0], $lastMonth[1]);
 		$first           = $date["wday"];
 		$monthName       = $this->monthNames[$month - 1];
 
