@@ -394,7 +394,15 @@ class sportsmanagementModelTeamPlan extends BaseDatabaseModel
 
 			if (self::$teamid != 0)
 			{
-				$query->where("(m.projectteam1_id = " . self::$projectteamid . " OR m.projectteam2_id = " . self::$projectteamid . ")");
+				$teamFilter = "m.projectteam1_id = " . (int) self::$projectteamid . " OR m.projectteam2_id = " . (int) self::$projectteamid;
+
+				/** Stellen Mannschaften das Schiedsgericht, gehören auch diese Spiele in ihren Spielplan (nicht bei Siegen, Remis und Niederlagen). */
+				if ($project->teams_as_referees && !self::$mode)
+				{
+					$teamFilter .= " OR EXISTS (SELECT 1 FROM #__sportsmanagement_match_referee AS mr WHERE mr.match_id = m.id AND mr.project_referee_id = " . (int) self::$projectteamid . ")";
+				}
+
+				$query->where("(" . $teamFilter . ")");
 			}
 
 			$query->order("r.roundcode " . $ordering . ",m.match_date,m.match_number");
