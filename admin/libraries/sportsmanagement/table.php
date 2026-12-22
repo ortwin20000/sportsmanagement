@@ -59,6 +59,15 @@ class JSMTable extends Table
 			$array['season_ids'] = implode(',', $array['season_ids']);
 		}
 
+		/** Spielgemeinschaft: die Mehrfachauswahl wird als kommagetrennte Liste gespeichert, Listen überspringt Joomla beim Speichern. */
+		foreach (array('merge_clubs', 'merge_teams') as $mergeField)
+		{
+			if (isset($array[$mergeField]) && is_array($array[$mergeField]))
+			{
+				$array[$mergeField] = implode(',', array_filter(array_map('intval', $array[$mergeField])));
+			}
+		}
+
 		if (key_exists('params', $array) && is_array($array['params']))
 		{
 			$registry = new Registry;

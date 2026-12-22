@@ -662,7 +662,7 @@ $row_sports_type = $this->jsmdb->loadResult();
 
 switch ( $row_sports_type )
 {
-    case 'COM_SPORTSMANAGEMENT_ST_TABLETENNIS';
+    case 'COM_SPORTSMANAGEMENT_ST_TABLETENNIS':
     /** vor- und nachname nicht setzen*/
     break;
     default:
@@ -2162,6 +2162,15 @@ $this->jsmapp->enqueueMessage(Text::_(__METHOD__.' '.__LINE__.' jsmjinput id '.$
 		if (empty($data))
 		{
 			$data = $this->getItem();
+		}
+
+		/** Spielgemeinschaft: für die Mehrfachauswahl die gespeicherte Liste wieder aufteilen. */
+		foreach (array('club' => 'merge_teams', 'team' => 'merge_clubs') as $mergeModel => $mergeField)
+		{
+			if ($this->getName() == $mergeModel && is_object($data) && isset($data->$mergeField) && is_string($data->$mergeField))
+			{
+				$data->$mergeField = array_values(array_filter(explode(',', $data->$mergeField)));
+			}
 		}
 
 		switch ($this->getName())
