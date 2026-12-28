@@ -1,0 +1,80 @@
+<?php
+/**
+ * Beglaubigung von Spielergebnissen (NÖ Faustballverband).
+ *
+ * Spalte #__sportsmanagement_match.certified: 0 = in Arbeit, 1 = beglaubigt, 2 = straf-beglaubigt.
+ */
+namespace Diddipoeler\Component\SportsManagement\Administrator\Service;
+
+\defined('_JEXEC') or die;
+
+use Joomla\CMS\Access\Access;
+use Joomla\CMS\User\User;
+use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
+
+/** Berechtigung und Schreibzugriff der Beglaubigung. */
+final class MatchCertificationService
+{
+    public const OPEN = 0;
+    public const CERTIFIED = 1;
+    public const PENALTY = 2;
+
+    /** Titel der Joomla-Benutzergruppe, die beglaubigen darf. */
+    private const GROUP = 'Beglaubigte';
+
+    /**
+     * Prüft die direkte Mitgliedschaft in der Gruppe "Beglaubigte".
+     *
+     * @param   User|null          $user            Angemeldeter Benutzer.
+     * @param   DatabaseInterface  $joomlaDatabase  Joomla-Datenbank (nicht die Sportdatenbank).
+     */
+    public static function isCertifier(?User $user, DatabaseInterface $joomlaDatabase): bool
+    {
+        if ($user === null || (int) $user->id <= 0) {
+            return false;
+        }
+
+        $title = self::GROUP;
+        $query = $joomlaDatabase->createQuery()
+            ->select($joomlaDatabase->quoteName('id'))
+            ->from($joomlaDatabase->quoteName('#__usergroups'))
+            ->where($joomlaDatabase->quoteName('title') . ' = :title')
+            ->bind(':title', $title, ParameterType::STRING);
+        $groupId = (int) $joomlaDatabase->setQuery($query)->loadResult();
+
+        return $groupId > 0
+            && \in_array($groupId, array_map('intval', Access::getGroupsByUser((int) $user->id, false)), true);
+    }
+
+    /**
+     * Setzt den Beglaubigungsstatus der ausgewählten Spiele.
+     *
+     * @param   DatabaseInterface  $database  Sportdatenbank.
+     * @param   array              $rawIds    Ausgewählte Spiel-IDs aus dem Formular.
+     * @param   int                $value     Einer der Werte OPEN, CERTIFIED, PENALTY.
+     *
+     * @return  int  Anzahl der gespeicherten Spiele.
+     */
+    public static function setStatus(DatabaseInterface $database, array $rawIds, int $value): int
+    {
+        if (!\in_array($value, [self::OPEN, self::CERTIFIED, self::PENALTY], true)) {
+            throw new \InvalidArgumentException('Invalid certification status.', 400);
+        }
+
+        $ids = [];
+
+        foreach (\array_slice($rawIds, 0, 500) as $raw) {
+            if ((\is_int($raw) || \is_string($raw)) && preg_match('/^[1-9][0-9]{0,9}$/D', (string) $raw) === 1) {
+                $ids[(int) $raw] = (int) $raw;
+            }
+        }
+
+        foreach ($ids as $id) {
+            $row = (object) ['id' => $id, 'certified' => $value];
+            $database->updateObject('#__sportsmanagement_match', $row, 'id');
+        }
+
+        return \count($ids);
+    }
+}

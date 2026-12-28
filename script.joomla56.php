@@ -414,6 +414,8 @@ final class com_sportsmanagementInstallerScript implements InstallerScriptInterf
         $db = $this->getDatabase();
         $tables = $db->getTableList();
         $definitions = [
+            // NÖ Faustballverband: Beglaubigung der Ergebnisse.
+            'sportsmanagement_match' => ['certified' => 'TINYINT NOT NULL DEFAULT 0'],
             'sportsmanagement_round' => ['notes' => 'TEXT NULL DEFAULT NULL'],
             'sportsmanagement_season' => [
                 'picture_blob' => 'MEDIUMBLOB NULL DEFAULT NULL',

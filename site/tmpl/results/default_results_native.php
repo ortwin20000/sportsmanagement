@@ -41,6 +41,8 @@ $logoType = (int) ($this->config['show_logo_small'] ?? 0);
 $modalMode = (int) ($this->overallconfig['use_jquery_modal'] ?? 0);
 $teamsAsReferees = !empty($this->project->teams_as_referees);
 
+$this->getDocument()->getWebAssetManager()->useStyle('fontawesome');
+
 $baseColumns = 3; // home, score, away
 $extraColumns = (int) $showMatchNumber
     + (int) $showEvents
@@ -51,6 +53,7 @@ $extraColumns = (int) $showMatchNumber
     + (int) $showReferee
     + (int) $showScoresheet
     + (int) $showAttendance
+    + 1 // Beglaubigung
     + (int) $showComments;
 $columnCount = $baseColumns + $extraColumns;
 ?>
@@ -309,6 +312,22 @@ $columnCount = $baseColumns + $extraColumns;
                                 ?>
                             </td>
                         <?php endif; ?>
+
+                        <td class="text-center">
+                            <?php
+                            // Beglaubigung: 0 = in Arbeit, 1 = beglaubigt, 2 = straf-beglaubigt.
+                            [$certIcon, $certColor, $certTitle] = match ((int) ($game->certified ?? 0)) {
+                                1 => ['fa-thumbs-up', 'green', 'Beglaubigt'],
+                                2 => ['fa-triangle-exclamation', '#e0a800', 'Straf-Beglaubigt'],
+                                default => ['fa-thumbs-down', 'grey', 'In Arbeit'],
+                            };
+                            ?>
+                            <span class="fa-stack fa-xs" style="color:<?php echo $certColor; ?>" title="<?php echo $certTitle; ?>">
+                                <span class="fa-solid fa-square fa-stack-2x" aria-hidden="true"></span>
+                                <span class="fa-solid <?php echo $certIcon; ?> fa-stack-1x fa-inverse" aria-hidden="true"></span>
+                                <span class="visually-hidden"><?php echo $certTitle; ?></span>
+                            </span>
+                        </td>
 
                         <?php if ($showAttendance) : ?>
                             <td class="text-end">

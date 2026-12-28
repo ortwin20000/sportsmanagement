@@ -39,6 +39,7 @@ if ($this->templateConfig == null)
 				      'show_referee' => 1,
 		'show_statistics' => 1);
 }
+if ($this->isCertifier) $colspan++;
 if ($this->templateConfig['show_referee'] == 0) $colspan--;
 if ($this->templateConfig['show_change_round'] == 0) $colspan--;
 if ($this->templateConfig['show_playground'] == 0) $colspan--;
@@ -178,6 +179,9 @@ if ($this->templateConfig['show_number'] == 0) $colspan--;
 		    
 				<?php if ($this->templateConfig['show_ad_incl'] == 1) { ?>
 					<th><?php echo Text::_('COM_SPORTSMANAGEMENT_ADMIN_MATCH_F_AD_INCL'); ?></th>
+				<?php } ?>
+				<?php if ($this->isCertifier) { ?>
+					<th>Beglaubigt</th>
 				<?php } ?>
                 <th><?php echo Text::_('JSTATUS'); ?></th>
 				<?php if ($this->templateConfig['show_id'] == 1) { ?>
@@ -894,6 +898,15 @@ echo HTMLHelper::_('image','administrator/components/com_sportsmanagement/assets
 	$image_attributes['title'] = $imageTitle;
 	echo HTMLHelper::_('image', $imageFile, $imageTitle,$image_attributes);
 							?>
+						</td>
+					<?php } ?>
+					<?php if ($this->isCertifier) { ?>
+						<td class="center">
+							<?php echo HTMLHelper::_('jgrid.state', [
+								0 => ['certified', 'In Arbeit', 'Beglaubigen', 'In Arbeit', false, 'unpublish', 'unpublish'],
+								1 => ['uncertified', 'Beglaubigt', 'Beglaubigung zurücknehmen', 'Beglaubigt', false, 'publish', 'publish'],
+								2 => ['uncertified', 'Straf-Beglaubigt', 'Beglaubigung zurücknehmen', 'Straf-Beglaubigt', false, 'warning', 'warning'],
+							], (int) ($row->certified ?? 0), $i, 'matches.', true, false, 'cb'); ?>
 						</td>
 					<?php } ?>
                     <td class="center">

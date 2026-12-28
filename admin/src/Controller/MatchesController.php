@@ -11,6 +11,7 @@ namespace Diddipoeler\Component\SportsManagement\Administrator\Controller;
 
 \defined('_JEXEC') or die;
 
+use Diddipoeler\Component\SportsManagement\Administrator\Service\MatchCertificationService;
 use Diddipoeler\Component\SportsManagement\Administrator\Service\MatchRefereeNotificationService;
 use Diddipoeler\Component\SportsManagement\Administrator\Service\MatchTimelineWriteService;
 use Diddipoeler\Component\SportsManagement\Administrator\Service\MatchWriteService;
@@ -21,6 +22,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Session\Session;
 use Joomla\Database\DatabaseInterface;
 
 /** Joomla 5/6 administrator controller for match list write actions. */
@@ -346,6 +348,62 @@ final class MatchesController extends SportsManagementAdminController
     public function count_result_no(): void
     {
         $this->setCountResult(0);
+        $this->redirectToList();
+    }
+
+    /** Ausgewählte Spiele beglaubigen. */
+    public function certified_result_yes(): void
+    {
+        $this->certify(MatchCertificationService::CERTIFIED);
+    }
+
+    /** Ausgewählte Spiele straf-beglaubigen. */
+    public function certified_result_penalty(): void
+    {
+        $this->certify(MatchCertificationService::PENALTY);
+    }
+
+    /** Beglaubigung der ausgewählten Spiele zurücknehmen. */
+    public function certified_result_no(): void
+    {
+        $this->certify(MatchCertificationService::OPEN);
+    }
+
+    /** Statussymbol in der Liste: beglaubigen. */
+    public function certified(): void
+    {
+        $this->certify(MatchCertificationService::CERTIFIED);
+    }
+
+    /** Statussymbol in der Liste: zurücknehmen. */
+    public function uncertified(): void
+    {
+        $this->certify(MatchCertificationService::OPEN);
+    }
+
+    /**
+     * Beglaubigungsstatus speichern: POST-Token und Gruppe "Beglaubigte" erforderlich.
+     * @param int $value Neuer Status.
+     * @return void
+     * @throws \RuntimeException Bei ungültigem Token oder fehlender Berechtigung.
+     */
+    private function certify(int $value): void
+    {
+        if (!Session::checkToken('post')
+            || !MatchCertificationService::isCertifier($this->app->getIdentity(), self::joomlaDatabase())) {
+            throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+
+        $selected = $this->app->getInput()->post->get('cid', [], 'array');
+
+        try {
+            $saved = MatchCertificationService::setStatus($this->database(), (array) $selected, $value);
+            $this->app->enqueueMessage($saved . ' Spiel(e) gespeichert.', 'message');
+        } catch (\Throwable $e) {
+            Log::add(__METHOD__ . ': ' . $e->getMessage(), Log::ERROR, 'jsmerror');
+            $this->app->enqueueMessage(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 'error');
+        }
+
         $this->redirectToList();
     }
 

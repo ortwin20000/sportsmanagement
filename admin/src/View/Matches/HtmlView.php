@@ -15,9 +15,11 @@ use Diddipoeler\Component\SportsManagement\Administrator\Helper\ExtraSelectOptio
 use Diddipoeler\Component\SportsManagement\Administrator\Helper\SportsManagementHelper;
 use Diddipoeler\Component\SportsManagement\Administrator\Model\MatchesModel;
 use Diddipoeler\Component\SportsManagement\Administrator\Model\ProjectModel;
+use Diddipoeler\Component\SportsManagement\Administrator\Service\MatchCertificationService;
 use Diddipoeler\Component\SportsManagement\Administrator\Service\SportsManagementAdministratorApplicationResolver;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -59,6 +61,8 @@ final class HtmlView extends BaseHtmlView
     public array $selectlist = [];
     public $user;
     public $app;
+    /** Darf der Benutzer Ergebnisse beglaubigen? */
+    public bool $isCertifier = false;
     public $document;
     public $model;
     public $templateConfig = null;
@@ -118,6 +122,10 @@ final class HtmlView extends BaseHtmlView
         $this->rid = (int) $this->state->get('context.round_id', 0);
         $this->request_url = Uri::getInstance()->toString();
         $this->user = $this->app->getIdentity();
+        $this->isCertifier = MatchCertificationService::isCertifier(
+            $this->user,
+            Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class)
+        );
 
         $this->assertNoModelErrors();
 
@@ -356,6 +364,11 @@ final class HtmlView extends BaseHtmlView
         ToolbarHelper::publish('match.insertgooglecalendar', 'JLIB_HTML_CALENDAR', true);
         ToolbarHelper::publish('matches.count_result_yes', 'COM_SPORTSMANAGEMENT_ADMIN_MATCH_F_AD_INCL', true);
         ToolbarHelper::unpublish('matches.count_result_no', 'COM_SPORTSMANAGEMENT_ADMIN_MATCH_F_AD_INCL', true);
+        if ($this->isCertifier) {
+            ToolbarHelper::custom('matches.certified_result_yes', 'thumbs-up', '', 'Beglaubigt', true);
+            ToolbarHelper::custom('matches.certified_result_penalty', 'warning', '', 'Straf-Beglaubigt', true);
+            ToolbarHelper::custom('matches.certified_result_no', 'thumbs-down', '', 'Nicht beglaubigt', true);
+        }
         ToolbarHelper::publish('matches.publish', 'JTOOLBAR_PUBLISH', true);
         ToolbarHelper::unpublish('matches.unpublish', 'JTOOLBAR_UNPUBLISH', true);
         if ($this->user && $this->user->authorise('core.delete', 'com_sportsmanagement')) {
