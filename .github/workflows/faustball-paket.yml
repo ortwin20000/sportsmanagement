@@ -12,7 +12,7 @@ jobs:
   paket:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Gesamtpaket bauen
         run: python3 .github/scripts/build-joomla56-package.py --output dist/com_sportsmanagement-joomla5-6.zip
       - name: Komponente und Module trennen
@@ -20,7 +20,7 @@ jobs:
       - name: Pruefsummen ausgeben
         run: cd dist && sha256sum *.zip
       - name: Pakete speichern
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: faustball-pakete
           path: dist/*.zip
