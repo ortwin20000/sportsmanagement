@@ -13,9 +13,12 @@ namespace Diddipoeler\Component\SportsManagement\Site\Model;
 
 use Diddipoeler\Component\SportsManagement\Site\Service\SiteModelFactory;
 use Diddipoeler\Component\SportsManagement\Administrator\Helper\SportsManagementDateHelper;
+use Diddipoeler\Component\SportsManagement\Administrator\Service\MatchCertificationService;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Throwable;
 
@@ -111,6 +114,12 @@ final class ResultsEditModel extends SportsManagementModel
         $db = $this->getDatabase();
         $success = true;
 
+        // Beglaubigen dürfen nur Mitglieder der Gruppe "Beglaubigte"; bei allen anderen bleibt der Status unverändert.
+        $isCertifier = MatchCertificationService::isCertifier(
+            $app->getIdentity(),
+            Factory::getContainer()->get(DatabaseInterface::class)
+        );
+
         foreach ($matchIds as $matchId) {
             // Never trust a hidden POST flag to select the scoring algorithm:
             // each match inherits this rule from its persisted project.
@@ -159,6 +168,10 @@ final class ResultsEditModel extends SportsManagementModel
             $this->assignIntIfPresent($record, $post, 'result_type', $matchId);
             $this->assignIntIfPresent($record, $post, 'match_result_type', $matchId);
             $this->assignIntIfPresent($record, $post, 'crowd', $matchId);
+
+            if ($isCertifier && in_array((string) ($post['certified' . $matchId] ?? ''), ['0', '1', '2'], true)) {
+                $record->certified = (int) $post['certified' . $matchId];
+            }
 
             // This is a results editor, not the match assignment editor. Never
             // accept injected round, division, team or content ownership fields.
@@ -256,7 +269,7 @@ final class ResultsEditModel extends SportsManagementModel
             'team2_single_sets', 'team1_single_games', 'team2_single_games',
             'team1_result', 'team2_result', 'team1_result_ot',
             'team2_result_ot', 'team1_result_so', 'team2_result_so',
-            'team1_legs', 'team2_legs',
+            'team1_legs', 'team2_legs', 'certified',
         ];
 
         foreach ($scalarFields as $field) {
