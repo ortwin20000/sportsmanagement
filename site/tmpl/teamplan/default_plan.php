@@ -1019,7 +1019,9 @@ usort($match->referees, function ($a, $b) {
 					?>
 
 					<?php if (($this->config['show_thumbs_picture']) & ($teamid > 0)) : ?>
-                        <td><?php echo HtmlPresentationHelper::getThumbUpDownImg($match, $this->ptid); ?></td>
+                        <td><?php // Kein Daumen bei Spielen, in denen die Mannschaft nur das Schiedsgericht stellt.
+						echo in_array((int) $this->ptid, [(int) $match->projectteam1_id, (int) $match->projectteam2_id], true)
+							? HtmlPresentationHelper::getThumbUpDownImg($match, $this->ptid) : ''; ?></td>
 					<?php endif; ?>
 
 					<?php

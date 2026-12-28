@@ -501,11 +501,21 @@ final class TeamplanModel extends SportsManagementProjectModel
         }
 
         if ($teamId > 0 && $projectTeamId > 0) {
-            $query->where(
-                '(' . $db->quoteName('m.projectteam1_id') . ' = :planTeamProjectTeamId1'
-                . ' OR ' . $db->quoteName('m.projectteam2_id') . ' = :planTeamProjectTeamId2)'
-            )
-                ->bind([':planTeamProjectTeamId1', ':planTeamProjectTeamId2'], $projectTeamId, ParameterType::INTEGER);
+            $teamFilter = $db->quoteName('m.projectteam1_id') . ' = :planTeamProjectTeamId1'
+                . ' OR ' . $db->quoteName('m.projectteam2_id') . ' = :planTeamProjectTeamId2';
+            $teamKeys = [':planTeamProjectTeamId1', ':planTeamProjectTeamId2'];
+
+            // NÖ Faustballverband: Stellen Mannschaften das Schiedsgericht, gehören auch diese
+            // Spiele in ihren Spielplan (nicht bei Siegen, Remis und Niederlagen).
+            if ($refereeProjectTeamId <= 0 && !$this->mode && !empty($this->getProject()->teams_as_referees)) {
+                $teamFilter .= ' OR EXISTS (SELECT 1 FROM ' . $db->quoteName('#__sportsmanagement_match_referee', 'planref')
+                    . ' WHERE ' . $db->quoteName('planref.match_id') . ' = ' . $db->quoteName('m.id')
+                    . ' AND ' . $db->quoteName('planref.project_referee_id') . ' = :planTeamProjectTeamId3)';
+                $teamKeys[] = ':planTeamProjectTeamId3';
+            }
+
+            $query->where('(' . $teamFilter . ')')
+                ->bind($teamKeys, $projectTeamId, ParameterType::INTEGER);
         }
 
         $query->order([
