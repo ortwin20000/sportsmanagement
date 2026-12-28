@@ -11,7 +11,6 @@ namespace Diddipoeler\Component\SportsManagement\Administrator\Field;
 
 \defined('_JEXEC') or die;
 
-use Diddipoeler\Component\SportsManagement\Administrator\Service\SportsManagementAdministratorApplicationResolver;
 use Joomla\Database\ParameterType;
 
 final class ClublistField extends SportsManagementListField
@@ -22,19 +21,17 @@ final class ClublistField extends SportsManagementListField
     protected $layout = 'joomla.form.field.list-fancy-select';
 
     /**
-     * Query selectable clubs and optional sport/club filters in the backend.
+     * Query selectable clubs with the optional sport filter from the form XML.
      *
-     * Reads the target sport from form XML, the current club from request or
-     * user state, and binds both optional filters through Joomla's query
-     * builder. Invalid nested or control-character values fail closed rather
-     * than being coerced into unfiltered SQL under PHP 8.
+     * NÖ Faustballverband: Es werden immer alle Vereine angeboten. Der gemerkte
+     * Verein (club_id) wird auch beim Speichern anderer Datensätze gesetzt und darf
+     * die Auswahl deshalb nicht einschränken. Invalid nested or control-character
+     * values fail closed.
      *
      * @return array<int,object> Filtered club choices and inherited options.
      */
     protected function getOptions(): array
     {
-        $app = SportsManagementAdministratorApplicationResolver::resolve();
-        $input = $app->getInput();
         $rawSport = $this->element['target'] ?? '';
         $sportType = is_string($rawSport) || $rawSport instanceof \Stringable
             ? (string) $rawSport : '';
@@ -46,18 +43,6 @@ final class ClublistField extends SportsManagementListField
         }
 
         $sportType = trim($sportType);
-        $clubId = $input->getInt('club_id', 0);
-
-        if ($clubId <= 0) {
-            $savedClubId = $app->getUserState('com_sportsmanagement.club_id', 0);
-            $clubId = filter_var(
-                $savedClubId,
-                FILTER_VALIDATE_INT,
-                ['options' => ['min_range' => 1]]
-            );
-            $clubId = $clubId === false ? 0 : $clubId;
-        }
-
         $db = $this->getSportsManagementDatabase();
         $query = $db->createQuery()
             ->select([
@@ -70,11 +55,6 @@ final class ClublistField extends SportsManagementListField
                 $db->quoteName('#__sportsmanagement_team', 't')
                 . ' ON ' . $db->quoteName('t.club_id') . ' = ' . $db->quoteName('c.id')
             );
-
-        if ($clubId > 0) {
-            $query->where($db->quoteName('c.id') . ' = :clubId')
-                ->bind(':clubId', $clubId, ParameterType::INTEGER);
-        }
 
         if ($sportType !== '') {
             $query->join(

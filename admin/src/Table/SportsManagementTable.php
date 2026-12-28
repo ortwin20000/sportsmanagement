@@ -93,6 +93,14 @@ abstract class SportsManagementTable extends Table
             $src['season_ids'] = implode(',', $src['season_ids']);
         }
 
+        // NÖ Faustballverband, Spielgemeinschaft: die Mehrfachauswahl wird als kommagetrennte
+        // Liste gespeichert. Arrays würde Joomla beim Speichern überspringen.
+        foreach (['merge_clubs', 'merge_teams'] as $field) {
+            if (!in_array($field, $ignoredFields, true) && isset($src[$field]) && is_array($src[$field])) {
+                $src[$field] = implode(',', array_filter(array_map('intval', $src[$field])));
+            }
+        }
+
         return parent::bind($src, $ignore);
     }
 }

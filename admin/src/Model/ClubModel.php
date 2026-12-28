@@ -235,6 +235,23 @@ final class ClubModel extends SportsManagementAdminModel
     }
 
     /**
+     * NÖ Faustballverband, Spielgemeinschaft: die gespeicherte Liste für die
+     * Mehrfachauswahl wieder aufteilen. Ohne die Auswahl (Feld versteckt)
+     * bleibt der Wert unverändert.
+     */
+    protected function loadFormData()
+    {
+        $data = parent::loadFormData();
+
+        if (is_object($data) && is_string($data->merge_teams ?? null)
+            && (bool) ComponentHelper::getParams('com_sportsmanagement')->get('show_team_community', 0)) {
+            $data->merge_teams = array_values(array_filter(explode(',', $data->merge_teams)));
+        }
+
+        return $data;
+    }
+
+    /**
      * Save permitted club quick-edit fields for selected rows.
      * @return bool
      */

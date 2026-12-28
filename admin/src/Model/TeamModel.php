@@ -658,6 +658,23 @@ final class TeamModel extends SportsManagementAdminModel
     }
 
     /**
+     * NÖ Faustballverband, Spielgemeinschaft: die gespeicherte Liste für die
+     * Mehrfachauswahl wieder aufteilen. Ohne die Auswahl (Feld versteckt)
+     * bleibt der Wert unverändert.
+     */
+    protected function loadFormData()
+    {
+        $data = parent::loadFormData();
+
+        if (is_object($data) && is_string($data->merge_clubs ?? null)
+            && (bool) ComponentHelper::getParams('com_sportsmanagement')->get('show_team_community', 0)) {
+            $data->merge_clubs = array_values(array_filter(explode(',', $data->merge_clubs)));
+        }
+
+        return $data;
+    }
+
+    /**
      * Reject malformed season lists before Joomla saves the team record.
      *
      * A corrupted multiselect value must not cause an unrelated season link
