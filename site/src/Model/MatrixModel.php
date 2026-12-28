@@ -276,7 +276,7 @@ final class MatrixModel extends SportsManagementProjectModel
         $query = $db->createQuery();
 
         $query->select('DISTINCT(m.id),m.show_report,m.cancel,m.division_id AS division_id,m.cancel_reason,m.projectteam1_id,m.projectteam2_id');
-        $query->select('m.team1_result as e1,m.team2_result as e2,m.match_result_type as rtype,m.alt_decision as decision,m.team1_result_decision AS v1');
+        $query->select('m.team1_result as e1,m.team2_result as e2,m.match_result_type as rtype,m.certified,m.alt_decision as decision,m.team1_result_decision AS v1');
         $query->select('m.team2_result_decision AS v2,m.new_match_id, m.old_match_id');
         $query->select('r.name AS roundname,r.id AS roundid,r.roundcode');
         $query->select('CONCAT_WS(\':\',m.id,CONCAT_WS(\'_\',t1.alias,t2.alias)) AS match_slug');

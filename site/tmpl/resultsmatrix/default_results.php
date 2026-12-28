@@ -9,10 +9,15 @@
  */
 \defined('_JEXEC') or die;
 
+use Diddipoeler\Component\SportsManagement\Site\Helper\CertificationHelper;
 use Joomla\CMS\Language\Text;
 
 $escapeFixture = static fn (string $text): string =>
     htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$showCertified = isset($this->fixtures[0]['certified']);
+if ($showCertified) {
+    $this->getDocument()->getWebAssetManager()->useStyle('fontawesome');
+}
 ?>
 <?php if ($this->fixtures === []) : ?>
     <p class="text-muted"><?= $escapeFixture(Text::_('JGLOBAL_NO_MATCHING_RESULTS')) ?></p>
@@ -25,6 +30,9 @@ $escapeFixture = static fn (string $text): string =>
                 <th scope="col"><?= $escapeFixture(Text::_('COM_SPORTSMANAGEMENT_HOME_TEAM')) ?></th>
                 <th scope="col"><?= $escapeFixture(Text::_('COM_SPORTSMANAGEMENT_RESULTS')) ?></th>
                 <th scope="col"><?= $escapeFixture(Text::_('COM_SPORTSMANAGEMENT_AWAY_TEAM')) ?></th>
+                <?php if ($showCertified) : ?>
+                    <th scope="col">Beglaubigt</th>
+                <?php endif; ?>
             </tr>
             </thead>
             <tbody>
@@ -34,6 +42,9 @@ $escapeFixture = static fn (string $text): string =>
                     <td><?= $escapeFixture($match['home']) ?></td>
                     <td><?= $escapeFixture($match['score']) ?></td>
                     <td><?= $escapeFixture($match['away']) ?></td>
+                    <?php if ($showCertified) : ?>
+                        <td><?= CertificationHelper::icon((int) ($match['certified'] ?? 0)) ?></td>
+                    <?php endif; ?>
                 </tr>
             <?php endforeach; ?>
             </tbody>

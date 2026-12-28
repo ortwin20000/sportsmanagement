@@ -161,7 +161,7 @@ final class MatrixPresentationHelper
      *
      * @param iterable<mixed> $matches Selected project round match records.
      * @param array<int,array{id:int,teamId:int,name:string,teamSlug:string,logos:array}> $teams Validated project teams.
-     * @return array<int,array{home:string,away:string,score:string,round:string}> Public fixture rows.
+     * @return array<int,array{home:string,away:string,score:string,round:string,certified?:int}> Public fixture rows.
      */
     public static function fixtures(iterable $matches, array $teams): array
     {
@@ -187,7 +187,7 @@ final class MatrixPresentationHelper
             $away = self::score($decision ? ($match->v2 ?? null) : ($match->e2 ?? null));
             $round = $match->roundname ?? '';
 
-            $fixtures[] = [
+            $fixture = [
                 'home' => $teams[$homeId]['name'],
                 'away' => $teams[$awayId]['name'],
                 'score' => self::id($match->cancel ?? 0) > 0 || ($home === null && $away === null)
@@ -195,6 +195,11 @@ final class MatrixPresentationHelper
                     : ($home ?? '–') . ':' . ($away ?? '–'),
                 'round' => is_string($round) && strlen($round) <= 512 ? $round : '',
             ];
+            // Beglaubigung nur, wenn die Abfrage die Spalte liefert.
+            if (isset($match->certified)) {
+                $fixture['certified'] = self::id($match->certified);
+            }
+            $fixtures[] = $fixture;
 
             if (count($fixtures) >= 1000) {
                 break;
