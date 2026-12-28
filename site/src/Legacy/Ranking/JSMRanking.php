@@ -436,8 +436,8 @@ In that case, $data wont be affected
 
 			if ($sports_type_name == 'COM_SPORTSMANAGEMENT_ST_FAUSTBALL')
 			{
-				$balls1 = array_sum(explode(';',$match->ls1));
-				$balls2 = array_sum(explode(';',$match->ls2));
+				$balls1 = array_sum(array_map('intval', explode(';', (string) $match->ls1)));
+				$balls2 = array_sum(array_map('intval', explode(';', (string) $match->ls2)));
 			}
 
 			$home->cnt_matches++;
@@ -872,9 +872,10 @@ In that case, $data wont be affected
 
  //echo '<pre>'.print_r($data->_teams,true).'</pre>';
  //echo '<pre>'.print_r($data->_matches,true).'</pre>';
+		// NÖ Faustballverband: auch ohne Spiele nach den Kriterien sortieren.
 		if ( sizeof($data->_matches) == 0 )
 		{
-		self::$_use_finaltablerank = 1;
+		self::$_use_finaltablerank = 0;
 		}
 
         foreach( $data->_teams as $key => $value )
@@ -1545,7 +1546,7 @@ function array_multisort(&$a, array $column_names) {
 
 		self::setDivisionId($division, $cfg_which_database);
 
-		$teams    = self::_collect(null, $cfg_which_database);
+		$teams    = self::_collect(null, $cfg_which_database, $sports_type_name);
 		$rankings = self::_buildRanking($teams, $cfg_which_database);
 
 		return $rankings;
@@ -1578,7 +1579,7 @@ function array_multisort(&$a, array $column_names) {
 
 		self::setDivisionId($division, $cfg_which_database);
 
-		$teams    = self::_collect(null, $cfg_which_database);
+		$teams    = self::_collect(null, $cfg_which_database, $sports_type_name);
 		$rankings = self::_buildRanking($teams, $cfg_which_database);
 
 		return $rankings;
@@ -1954,7 +1955,7 @@ function array_multisort(&$a, array $column_names) {
 				$ptids[] = $t->_ptid;
 			}
 
-			$this->_h2h = $this->_collect($ptids);
+			$this->_h2h = $this->_collect($ptids, self::siteApplication()->getInput()->getInt('cfg_which_database', 0));
 		}
 
 		return $this->_h2h;
@@ -2042,6 +2043,19 @@ function array_multisort(&$a, array $column_names) {
 	{
 		$res = -($a->sum_away_for - $b->sum_away_for);
 		return $res;
+	}
+
+	/**
+	 * Balls diff comparison (Faustball)
+	 *
+	 * @param   JSMRankingTeam a
+	 * @param   JSMRankingTeam b
+	 *
+	 * @return integer
+	 */
+	function _cmpBalls_diff($a, $b)
+	{
+		return -($a->diff_team_balls - $b->diff_team_balls);
 	}
 
 	/**

@@ -168,6 +168,28 @@ class ResultsrankingModel extends SportsManagementProjectModel
             $divisionId
         );
 
+        // NÖ Faustballverband: bei Divisionsligen zusätzlich zur Gesamttabelle
+        // die Tabellen der Divisionen (Ebene 2) zeigen.
+        if (static::class === self::class && $divisionId === 0
+            && (string) ($project->project_type ?? '') === 'DIVISIONS_LEAGUE') {
+            $divisionRankings = RankingCalculationAdapter::calculate(
+                $rankingModel,
+                $project,
+                $rankingConfig,
+                self::$cfg_which_database,
+                $roundId,
+                0,
+                $roundId,
+                0,
+                0,
+                0,
+                2
+            );
+            foreach (['currentRanking', 'homeRank', 'awayRank', 'previousRanking', 'firstRank', 'secondRank'] as $key) {
+                $rankings[$key] = (array) ($rankings[$key] ?? []) + (array) ($divisionRankings[$key] ?? []);
+            }
+        }
+
         MatrixModel::$roundid = $roundId;
         MatrixModel::$divisionid = $divisionId;
         $matrixTeams = $matrixModel->getProjectTeamsIndexed($divisionId);
