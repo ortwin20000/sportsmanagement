@@ -45,7 +45,7 @@ namespace {
     foreach ([3, 5] as $parts) {
         $match->game_parts = $parts;
         $form = ScoresheetDataService::prepare($match, $players, $players);
-        if ($form['template'] !== "Spielbericht_$parts.pdf"
+        if ($form['template'] !== 'Spielbericht.pdf'
             || $form['fields']['SpielerA8'] !== 'Player Test'
             || isset($form['fields']['SpielerA9']) || isset($form['fields']['SpielerB9'])
             || $form['fields']['Spielnummer'] !== '42') {

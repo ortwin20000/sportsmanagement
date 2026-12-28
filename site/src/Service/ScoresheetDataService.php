@@ -34,9 +34,6 @@ final class ScoresheetDataService
             'MannschaftA' => self::text($match->team1_name ?? null),
             'MannschaftB' => self::text($match->team2_name ?? null),
             'Schiedsrichter' => self::text($match->referee ?? null),
-            'Anschreiber' => '',
-            'Linienrichter1' => '',
-            'Linienrichter2' => '',
         ];
         foreach (['A' => $home, 'B' => $away] as $side => $players) {
             $position = 0;
@@ -56,7 +53,8 @@ final class ScoresheetDataService
         }
         return [
             'fields' => $fields,
-            'template' => (int) ($match->game_parts ?? 0) <= 3 ? 'Spielbericht_3.pdf' : 'Spielbericht_5.pdf',
+            // NÖ Faustballverband: eine Vorlage für alle Satzanzahlen.
+            'template' => 'Spielbericht.pdf',
         ];
     }
 
