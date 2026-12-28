@@ -239,7 +239,9 @@ class ResultsrankingModel extends SportsManagementProjectModel
             'results' => $matrixResults,
             'fixtures' => MatrixPresentationHelper::fixtures(
                 $matrixResults,
-                MatrixPresentationHelper::teams($matrixTeams)
+                MatrixPresentationHelper::teams($matrixTeams),
+                // Wie in der Ergebnisansicht: Einstellung „Spielberichtsbogen anzeigen“.
+                !empty($rankingModel->getTemplateConfig('results')['show_scoresheet'])
             ),
             'standings' => CombinedRankingPresentationHelper::standings(
                 (array) ($rankings['currentRanking'] ?? []),

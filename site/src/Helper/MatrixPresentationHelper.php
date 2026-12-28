@@ -163,7 +163,7 @@ final class MatrixPresentationHelper
      * @param array<int,array{id:int,teamId:int,name:string,teamSlug:string,logos:array}> $teams Validated project teams.
      * @return array<int,array{home:string,away:string,score:string,round:string,certified?:int}> Public fixture rows.
      */
-    public static function fixtures(iterable $matches, array $teams): array
+    public static function fixtures(iterable $matches, array $teams, bool $withMatchId = false): array
     {
         $fixtures = [];
 
@@ -198,6 +198,10 @@ final class MatrixPresentationHelper
             // Beglaubigung nur, wenn die Abfrage die Spalte liefert.
             if (isset($match->certified)) {
                 $fixture['certified'] = self::id($match->certified);
+            }
+            // Spiel-ID nur, wenn die Liste den Spielberichtsbogen verlinken soll.
+            if ($withMatchId && self::id($match->id ?? 0) > 0) {
+                $fixture['matchid'] = self::id($match->id);
             }
             $fixtures[] = $fixture;
 
