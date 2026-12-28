@@ -861,7 +861,8 @@ echo HTMLHelper::_('image','administrator/components/com_sportsmanagement/assets
 							}
 	
 							$append .= ' onchange="document.getElementById(\'cb' . $i . '\').checked=true" ';
-							echo HTMLHelper::_('select.genericlist', $matchTeamOptions, 'referee_id' . $row->id,
+							// NÖ Faustballverband: Das Schiedsgericht darf aus jeder Division kommen.
+							echo HTMLHelper::_('select.genericlist', $this->lists['projectteams'], 'referee_id' . $row->id,
 								'class="form-control form-control-inline" size="1"' . $append, 'value', 'text', $row->referee_id
 							);	
 						}
