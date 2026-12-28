@@ -224,7 +224,11 @@ final class HtmlView extends BaseHtmlView
         );
         $this->playgrounds = array_merge(
             [HTMLHelper::_('select.option', 0, Text::_('COM_SPORTSMANAGEMENT_GLOBAL_SELECT_PLAYGROUND'))],
-            $this->model->getPlaygroundOptions($allProjectTeams)
+            // NÖ Faustballverband: beim Faustball alle Sportstätten anbieten.
+            $this->model->getPlaygroundOptions(
+                $allProjectTeams,
+                ($this->projectws->sports_type_name ?? '') === 'COM_SPORTSMANAGEMENT_ST_FAUSTBALL'
+            )
         );
 
         $extraSelectOptions = new ExtraSelectOptionsHelper();

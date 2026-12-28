@@ -656,9 +656,10 @@ final class MatchesModel extends SportsManagementListModel
      * Collects project-team IDs, joins related playground records and
      * returns display names and pictures suitable for a match editor.
      * @param array<int,object> $projectTeams Selected project-team options.
+     * @param bool $allVenues Offer every venue instead of the teams' club venues (Faustball).
      * @return array<int,object> Venue selection records.
      */
-    public function getPlaygroundOptions(array $projectTeams): array
+    public function getPlaygroundOptions(array $projectTeams, bool $allVenues = false): array
     {
         $ids = [];
         foreach ($projectTeams as $projectTeam) {
@@ -669,7 +670,7 @@ final class MatchesModel extends SportsManagementListModel
         }
         $ids = array_values(array_unique($ids));
 
-        if (!$ids) {
+        if (!$ids && !$allVenues) {
             return [];
         }
 
@@ -682,6 +683,15 @@ final class MatchesModel extends SportsManagementListModel
                 $db->quoteName('p.picture', 'playgroundpicture'),
             ])
             ->from($db->quoteName('#__sportsmanagement_playground', 'p'))
+            ->order($db->quoteName('p.name') . ' ASC');
+
+        if ($allVenues) {
+            $db->setQuery($query);
+
+            return $db->loadObjectList() ?: [];
+        }
+
+        $query
             ->join(
                 'LEFT',
                 $db->quoteName('#__sportsmanagement_club', 'club')
@@ -708,8 +718,7 @@ final class MatchesModel extends SportsManagementListModel
                 $db->quoteName('p.name'),
                 $db->quoteName('p.short_name'),
                 $db->quoteName('p.picture'),
-            ])
-            ->order($db->quoteName('p.name') . ' ASC');
+            ]);
         $db->setQuery($query);
 
         return $db->loadObjectList() ?: [];
