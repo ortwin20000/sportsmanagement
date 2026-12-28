@@ -75,7 +75,7 @@ final class HtmlView extends BaseHtmlView
             $this->form->setValue($field, 'request', $this->item->{$field} ?? null);
         }
 
-        foreach (['birthday', 'deathday', 'injury_date_start', 'injury_date_end', 'susp_date_start', 'susp_date_end', 'away_date_start', 'away_date_end'] as $field) {
+        foreach (['birthday', 'deathday', 'injury_date_start', 'injury_date_end', 'susp_date_start', 'susp_date_end', 'away_date_start', 'away_date_end', 'referee_valid', 'coach_valid'] as $field) {
             if (($this->item->{$field} ?? '') === '0000-00-00') {
                 $this->item->{$field} = '';
                 $this->form->setValue($field, null, '');

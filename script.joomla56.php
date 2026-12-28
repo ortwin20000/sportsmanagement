@@ -416,6 +416,13 @@ final class com_sportsmanagementInstallerScript implements InstallerScriptInterf
         $definitions = [
             // NÖ Faustballverband: Beglaubigung der Ergebnisse.
             'sportsmanagement_match' => ['certified' => 'TINYINT NOT NULL DEFAULT 0'],
+            // NÖ Faustballverband: Schiedsrichter- und Trainerausweis an der Person.
+            'sportsmanagement_person' => [
+                'referee_type' => 'VARCHAR(50) NULL DEFAULT NULL',
+                'referee_valid' => 'DATE NULL DEFAULT NULL',
+                'coach_type' => 'VARCHAR(50) NULL DEFAULT NULL',
+                'coach_valid' => 'DATE NULL DEFAULT NULL',
+            ],
             'sportsmanagement_round' => ['notes' => 'TEXT NULL DEFAULT NULL'],
             'sportsmanagement_season' => [
                 'picture_blob' => 'MEDIUMBLOB NULL DEFAULT NULL',

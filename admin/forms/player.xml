@@ -14,6 +14,10 @@
       <option value="2">COM_SPORTSMANAGEMENT_ADMIN_PERSON_FEMALE</option>
       <option value="3">COM_SPORTSMANAGEMENT_ADMIN_PERSON_DIVERS</option>
     </field>
+    <field name="referee_type" type="text" label="COM_SPORTSMANAGEMENT_F_REFEREES" maxlength="50" />
+    <field name="referee_valid" type="calendar" format="%d-%m-%Y" label="Gültig bis" />
+    <field name="coach_type" type="text" label="COM_SPORTSMANAGEMENT_F_COACH" maxlength="50" />
+    <field name="coach_valid" type="calendar" format="%d-%m-%Y" label="Gültig bis" />
     <field name="jl_users" type="user" default="0" label="COM_SPORTSMANAGEMENT_ADMIN_PERSON_JOOMLA_USER" description="COM_SPORTSMANAGEMENT_ADMIN_PERSON_JOOMLA_USER_DESC" />
     <field name="contact_id" type="modalcontact" label="COM_CONTACT_SELECT_CONTACT_LABEL" description="COM_CONTACT_SELECT_CONTACT_DESC" select="true" new="true" edit="true" clear="true" />
     <field name="country" type="country" label="COM_SPORTSMANAGEMENT_ADMIN_PERSON_NATIONALITY" description="COM_SPORTSMANAGEMENT_ADMIN_PERSON_NATIONALITY_DESC"><option value="">COM_SPORTSMANAGEMENT_GLOBAL_SELECT_COUNTRY</option></field>

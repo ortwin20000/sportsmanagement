@@ -370,6 +370,15 @@ final class PlayerModel extends SportsManagementAdminModel
             $data[$field . '_timestamp'] = $timestamp;
         }
 
+        // NÖ Faustballverband: Ablaufdaten von Schiedsrichter- und Trainerausweis.
+        // Ein geleertes Feld wird als Nulldatum gespeichert (Spalten aus dem Bestand sind NOT NULL).
+        foreach (['referee_valid', 'coach_valid'] as $field) {
+            if (\array_key_exists($field, $data)) {
+                [$date] = $this->normaliseDate((string) ($data[$field] ?? ''));
+                $data[$field] = $date ?? '0000-00-00';
+            }
+        }
+
         $input = $this->administratorApplication()->getInput();
 
         foreach (['extended', 'extendeduser'] as $field) {
