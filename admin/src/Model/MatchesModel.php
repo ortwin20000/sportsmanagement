@@ -637,13 +637,8 @@ final class MatchesModel extends SportsManagementListModel
                 $db->quoteName('d.name', 'text'),
             ])
             ->from($db->quoteName('#__sportsmanagement_division', 'd'))
-            ->join(
-                'INNER',
-                $db->quoteName('#__sportsmanagement_project_team', 'pt')
-                . ' ON ' . $db->quoteName('pt.division_id') . ' = ' . $db->quoteName('d.id')
-            )
-            ->where($db->quoteName('pt.project_id') . ' = :projectId')
-            ->group([$db->quoteName('d.id'), $db->quoteName('d.name')])
+            // NÖ Faustballverband: alle Gruppen des Projekts, auch ohne zugeordnete Mannschaft.
+            ->where($db->quoteName('d.project_id') . ' = :projectId')
             ->order($db->quoteName('d.name') . ' ASC')
             ->bind(':projectId', $projectId, ParameterType::INTEGER);
         $db->setQuery($query);
