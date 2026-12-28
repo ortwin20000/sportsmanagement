@@ -1,0 +1,27 @@
+name: Faustball Installationspaket
+
+on:
+  push:
+    branches: [faustball-j5]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paket:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gesamtpaket bauen
+        run: python3 .github/scripts/build-joomla56-package.py --output dist/com_sportsmanagement-joomla5-6.zip
+      - name: Komponente und Module trennen
+        run: python3 .github/scripts/build-joomla56-split-packages.py --full dist/com_sportsmanagement-joomla5-6.zip --output-dir dist
+      - name: Pruefsummen ausgeben
+        run: cd dist && sha256sum *.zip
+      - name: Pakete speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: faustball-pakete
+          path: dist/*.zip
+          if-no-files-found: error
