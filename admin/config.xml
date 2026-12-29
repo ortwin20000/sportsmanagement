@@ -1488,6 +1488,17 @@ description="COM_SPORTSMANAGEMENT_SETTINGS_SHOW_JSM_ERRORS_LEVEL_DESC">
 </fieldset>
 
 
+<!-- NÖ Faustballverband: wer Ergebnisse beglaubigen darf -->
+<fieldset
+		name="certification"
+		label="COM_SPORTSMANAGEMENT_SETTINGS_CERTIFICATION"
+		description="COM_SPORTSMANAGEMENT_SETTINGS_CERTIFICATION_DESC"
+	>
+
+<field name="certification_groups" type="usergrouplist" multiple="true" layout="joomla.form.field.list-fancy-select" default="" label="COM_SPORTSMANAGEMENT_SETTINGS_CERTIFICATION_GROUPS" description="COM_SPORTSMANAGEMENT_SETTINGS_CERTIFICATION_GROUPS_DESC" />
+
+</fieldset>
+
 </config>
 <!--
 ########################################################################################

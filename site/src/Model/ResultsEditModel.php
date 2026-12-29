@@ -115,7 +115,7 @@ final class ResultsEditModel extends SportsManagementModel
         $db = $this->getDatabase();
         $success = true;
 
-        // Beglaubigen dürfen nur Mitglieder der Gruppe "Beglaubigte"; bei allen anderen bleibt der Status unverändert.
+        // Beglaubigen dürfen nur Mitglieder der in den Optionen gewählten Gruppen; bei allen anderen bleibt der Status unverändert.
         $isCertifier = MatchCertificationService::isCertifier(
             $app->getIdentity(),
             Factory::getContainer()->get(DatabaseInterface::class)

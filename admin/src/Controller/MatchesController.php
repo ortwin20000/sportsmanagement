@@ -382,7 +382,7 @@ final class MatchesController extends SportsManagementAdminController
     }
 
     /**
-     * Beglaubigungsstatus speichern: POST-Token und Gruppe "Beglaubigte" erforderlich.
+     * Beglaubigungsstatus speichern: POST-Token und berechtigte Gruppe erforderlich.
      * @param int $value Neuer Status.
      * @return void
      * @throws \RuntimeException Bei ungültigem Token oder fehlender Berechtigung.

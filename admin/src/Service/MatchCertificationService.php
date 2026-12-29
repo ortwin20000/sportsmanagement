@@ -10,6 +10,7 @@ namespace Diddipoeler\Component\SportsManagement\Administrator\Service;
 
 use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Joomla\CMS\Access\Access;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
@@ -21,11 +22,8 @@ final class MatchCertificationService
     public const CERTIFIED = 1;
     public const PENALTY = 2;
 
-    /** Titel der Joomla-Benutzergruppe, die beglaubigen darf. */
-    private const GROUP = 'Beglaubigte';
-
     /**
-     * Prüft die direkte Mitgliedschaft in der Gruppe "Beglaubigte".
+     * Prüft die direkte Mitgliedschaft in einer berechtigten Gruppe.
      *
      * @param   User|null          $user            Angemeldeter Benutzer.
      * @param   DatabaseInterface  $joomlaDatabase  Joomla-Datenbank (nicht die Sportdatenbank).
@@ -36,16 +34,22 @@ final class MatchCertificationService
             return false;
         }
 
-        $title = self::GROUP;
-        $query = $joomlaDatabase->createQuery()
-            ->select($joomlaDatabase->quoteName('id'))
-            ->from($joomlaDatabase->quoteName('#__usergroups'))
-            ->where($joomlaDatabase->quoteName('title') . ' = :title')
-            ->bind(':title', $title, ParameterType::STRING);
-        $groupId = (int) $joomlaDatabase->setQuery($query)->loadResult();
+        return array_intersect(
+            self::certifierGroups(),
+            array_map('intval', Access::getGroupsByUser((int) $user->id, false))
+        ) !== [];
+    }
 
-        return $groupId > 0
-            && \in_array($groupId, array_map('intval', Access::getGroupsByUser((int) $user->id, false)), true);
+    /**
+     * Gruppen aus den Optionen der Komponente. Ohne Auswahl darf niemand beglaubigen.
+     *
+     * @return  int[]
+     */
+    private static function certifierGroups(): array
+    {
+        $selected = (array) ComponentHelper::getParams('com_sportsmanagement')->get('certification_groups', []);
+
+        return array_values(array_filter(array_map('intval', $selected)));
     }
 
     /**
