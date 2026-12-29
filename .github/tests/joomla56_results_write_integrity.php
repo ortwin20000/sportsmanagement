@@ -27,6 +27,30 @@ namespace Joomla\CMS\Log {
         }
     }
 }
+namespace Joomla\CMS {
+    class Factory {
+        /** Container fixture: the certification check only needs some database service. */
+        public static function getContainer(): object {
+            return new class {
+                public function get(string $id): object { return new \stdClass(); }
+            };
+        }
+    }
+}
+namespace Diddipoeler\Component\SportsManagement\Administrator\Service {
+    final class MatchCertificationService {
+        public static bool $allowed = false;
+        /** Stand-in for the group check configured in the component options. */
+        public static function isCertifier(?object $user, object $database): bool { return self::$allowed; }
+    }
+}
+namespace Diddipoeler\Component\SportsManagement\Administrator\Helper {
+    final class FaustballHelper {
+        public static bool $faustball = false;
+        /** Stand-in for the sports type lookup of the project. */
+        public static function isProject(int $projectId, ?object $database = null): bool { return self::$faustball; }
+    }
+}
 namespace Joomla\Database {
     class ParameterType {
         public const INTEGER = 'integer';
@@ -186,6 +210,7 @@ namespace {
         public array $messages = [];
         public function __construct() { $this->post = new PostInputStub(); }
         public function getInput(): self { return $this; }
+        public function getIdentity(): ?object { return null; }
 
         /**
          * Supply predictable project and database selectors for access checks.
@@ -355,6 +380,23 @@ namespace {
         || count($db->saved) !== 1
         || ($db->saved[0]->match_number ?? null) !== 'VALID') {
         throw new \RuntimeException('Preflight validation broke legitimate compact result updates.');
+    }
+
+    // Certification is written only for permitted users in fistball projects.
+    $certification = \Diddipoeler\Component\SportsManagement\Administrator\Service\MatchCertificationService::class;
+    $faustball = \Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper::class;
+    $db->writeFailure = false;
+    $db->modeReadFailure = false;
+    foreach ([[false, false, null], [true, false, null], [false, true, null], [true, true, 2]] as [$allowed, $isFaustball, $expected]) {
+        $certification::$allowed = $allowed;
+        $faustball::$faustball = $isFaustball;
+        $db->saved = [];
+        if (!$model->saveShort($payload + ['certified101' => '2'], [101])) {
+            throw new \RuntimeException('Cannot save the certification fixture.');
+        }
+        if (($db->saved[0]->certified ?? null) !== $expected) {
+            throw new \RuntimeException('Certification ignored the permission or the sports type.');
+        }
     }
 
     echo "Joomla 5/6 compact results integrity and error handling OK\n";

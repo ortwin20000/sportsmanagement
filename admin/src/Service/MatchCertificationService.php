@@ -3,6 +3,11 @@
  * Beglaubigung von Spielergebnissen (NÖ Faustballverband).
  *
  * Spalte #__sportsmanagement_match.certified: 0 = in Arbeit, 1 = beglaubigt, 2 = straf-beglaubigt.
+ *
+ * @version    5.6.0
+ * @author     SportsManagement contributors
+ * @copyright  Copyright (C) 2026 SportsManagement contributors
+ * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 namespace Diddipoeler\Component\SportsManagement\Administrator\Service;
 

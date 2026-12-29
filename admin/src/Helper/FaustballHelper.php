@@ -4,6 +4,11 @@
  *
  * Alle Faustball-Anpassungen der Komponente fragen hier nach. Andere Sportarten
  * verhalten sich wie im Original.
+ *
+ * @version    5.6.0
+ * @author     SportsManagement contributors
+ * @copyright  Copyright (C) 2026 SportsManagement contributors
+ * @license    GNU General Public License version 2 or later; see LICENSE.txt
  */
 namespace Diddipoeler\Component\SportsManagement\Administrator\Helper;
 
