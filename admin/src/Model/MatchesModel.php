@@ -12,6 +12,7 @@ namespace Diddipoeler\Component\SportsManagement\Administrator\Model;
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
+use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Joomla\Database\ParameterType;
 
 /** Native Joomla 5/6 administrator list model for matches. */
@@ -637,10 +638,22 @@ final class MatchesModel extends SportsManagementListModel
                 $db->quoteName('d.name', 'text'),
             ])
             ->from($db->quoteName('#__sportsmanagement_division', 'd'))
-            // NÖ Faustballverband: alle Gruppen des Projekts, auch ohne zugeordnete Mannschaft.
-            ->where($db->quoteName('d.project_id') . ' = :projectId')
-            ->order($db->quoteName('d.name') . ' ASC')
-            ->bind(':projectId', $projectId, ParameterType::INTEGER);
+            ->order($db->quoteName('d.name') . ' ASC');
+
+        // NÖ Faustballverband: beim Faustball alle Gruppen des Projekts, auch ohne zugeordnete Mannschaft.
+        if (FaustballHelper::isProject($projectId, $db)) {
+            $query->where($db->quoteName('d.project_id') . ' = :projectId');
+        } else {
+            $query->join(
+                'INNER',
+                $db->quoteName('#__sportsmanagement_project_team', 'pt')
+                . ' ON ' . $db->quoteName('pt.division_id') . ' = ' . $db->quoteName('d.id')
+            )
+                ->where($db->quoteName('pt.project_id') . ' = :projectId')
+                ->group([$db->quoteName('d.id'), $db->quoteName('d.name')]);
+        }
+
+        $query->bind(':projectId', $projectId, ParameterType::INTEGER);
         $db->setQuery($query);
 
         return $db->loadObjectList() ?: [];

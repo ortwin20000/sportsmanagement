@@ -861,8 +861,10 @@ echo HTMLHelper::_('image','administrator/components/com_sportsmanagement/assets
 							}
 	
 							$append .= ' onchange="document.getElementById(\'cb' . $i . '\').checked=true" ';
-							// NÖ Faustballverband: Das Schiedsgericht darf aus jeder Division kommen.
-							echo HTMLHelper::_('select.genericlist', $this->lists['projectteams'], 'referee_id' . $row->id,
+							// NÖ Faustballverband: Beim Faustball darf das Schiedsgericht aus jeder Division kommen.
+							$refereeTeams = \Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper::isSportsType($this->projectws->sports_type_name ?? '')
+								? $this->lists['projectteams'] : $matchTeamOptions;
+							echo HTMLHelper::_('select.genericlist', $refereeTeams, 'referee_id' . $row->id,
 								'class="form-control form-control-inline" size="1"' . $append, 'value', 'text', $row->referee_id
 							);	
 						}

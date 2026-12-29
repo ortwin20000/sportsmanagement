@@ -12,6 +12,7 @@ namespace Diddipoeler\Component\SportsManagement\Administrator\Model;
 \defined('_JEXEC') or die;
 
 use Diddipoeler\Component\SportsManagement\Administrator\Table\PersonTable;
+use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Filter\OutputFilter;
@@ -368,6 +369,14 @@ final class PlayerModel extends SportsManagementAdminModel
             [$date, $timestamp] = $this->normaliseDate($raw);
             $data[$field] = $date;
             $data[$field . '_timestamp'] = $timestamp;
+        }
+
+        // NÖ Faustballverband: Die Ausweisfelder gehören zu Personen mit der Sportart Faustball.
+        // Bei anderen Personen sind sie ausgeblendet und bleiben in der Datenbank unverändert.
+        $sportsTypeId = $data['sports_type_id'] ?? $data['request']['sports_type_id'] ?? null;
+
+        if ($sportsTypeId !== null && !\in_array((int) $sportsTypeId, FaustballHelper::sportsTypeIds($this->getDatabase()), true)) {
+            unset($data['referee_type'], $data['referee_valid'], $data['coach_type'], $data['coach_valid']);
         }
 
         // NÖ Faustballverband: Ablaufdaten von Schiedsrichter- und Trainerausweis.

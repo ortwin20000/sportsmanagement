@@ -667,6 +667,7 @@ final class TeamModel extends SportsManagementAdminModel
         $data = parent::loadFormData();
 
         if (is_object($data) && is_string($data->merge_clubs ?? null)
+            && \Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper::isInstalled()
             && (bool) ComponentHelper::getParams('com_sportsmanagement')->get('show_team_community', 0)) {
             $data->merge_clubs = array_values(array_filter(explode(',', $data->merge_clubs)));
         }

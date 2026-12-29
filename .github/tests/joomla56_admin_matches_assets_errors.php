@@ -314,8 +314,8 @@ namespace {
     $layout = file_get_contents(
         dirname(__DIR__, 2) . '/admin/tmpl/matches/default_4_matches.php'
     );
-    if (substr_count($layout, '$matchTeamOptions') !== 3
-        || !str_contains($layout, '$this->lists[\'projectteams\'], \'referee_id\'')
+    if (substr_count($layout, '$matchTeamOptions') !== 4
+        || !str_contains($layout, '$this->lists[\'projectteams\'] : $matchTeamOptions')
         || str_contains($layout, "\$this->lists['teams_' . \$row->divhomeid]")) {
         throw new \RuntimeException('Legacy match layout still looks up undefined teams_ keys.');
     }

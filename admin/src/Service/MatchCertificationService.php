@@ -8,6 +8,7 @@ namespace Diddipoeler\Component\SportsManagement\Administrator\Service;
 
 \defined('_JEXEC') or die;
 
+use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Joomla\CMS\Access\Access;
 use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
@@ -70,11 +71,38 @@ final class MatchCertificationService
             }
         }
 
+        // Nur Spiele in Faustball-Projekten werden beglaubigt.
+        $ids = self::faustballMatches($database, $ids);
+
         foreach ($ids as $id) {
             $row = (object) ['id' => $id, 'certified' => $value];
             $database->updateObject('#__sportsmanagement_match', $row, 'id');
         }
 
         return \count($ids);
+    }
+
+    /** Die Spiele aus der Liste, deren Projekt zur Sportart Faustball gehört. */
+    private static function faustballMatches(DatabaseInterface $database, array $ids): array
+    {
+        if ($ids === []) {
+            return [];
+        }
+
+        $sport = FaustballHelper::SPORT;
+        $query = $database->createQuery()
+            ->select($database->quoteName('m.id'))
+            ->from($database->quoteName('#__sportsmanagement_match', 'm'))
+            ->join('INNER', $database->quoteName('#__sportsmanagement_round', 'r')
+                . ' ON ' . $database->quoteName('r.id') . ' = ' . $database->quoteName('m.round_id'))
+            ->join('INNER', $database->quoteName('#__sportsmanagement_project', 'p')
+                . ' ON ' . $database->quoteName('p.id') . ' = ' . $database->quoteName('r.project_id'))
+            ->join('INNER', $database->quoteName('#__sportsmanagement_sports_type', 'st')
+                . ' ON ' . $database->quoteName('st.id') . ' = ' . $database->quoteName('p.sports_type_id'))
+            ->whereIn($database->quoteName('m.id'), array_values($ids))
+            ->where($database->quoteName('st.name') . ' = :faustballSport')
+            ->bind(':faustballSport', $sport, ParameterType::STRING);
+
+        return array_map('intval', $database->setQuery($query)->loadColumn() ?: []);
     }
 }

@@ -507,7 +507,8 @@ final class TeamplanModel extends SportsManagementProjectModel
 
             // NÖ Faustballverband: Stellen Mannschaften das Schiedsgericht, gehören auch diese
             // Spiele in ihren Spielplan (nicht bei Siegen, Remis und Niederlagen).
-            if ($refereeProjectTeamId <= 0 && !$this->mode && !empty($this->getProject()->teams_as_referees)) {
+            if ($refereeProjectTeamId <= 0 && !$this->mode && !empty($this->getProject()->teams_as_referees)
+                && \Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper::isProject((int) $projectId, $db)) {
                 $teamFilter .= ' OR EXISTS (SELECT 1 FROM ' . $db->quoteName('#__sportsmanagement_match_referee', 'planref')
                     . ' WHERE ' . $db->quoteName('planref.match_id') . ' = ' . $db->quoteName('m.id')
                     . ' AND ' . $db->quoteName('planref.project_referee_id') . ' = :planTeamProjectTeamId3)';

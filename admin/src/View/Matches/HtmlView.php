@@ -15,6 +15,7 @@ use Diddipoeler\Component\SportsManagement\Administrator\Helper\ExtraSelectOptio
 use Diddipoeler\Component\SportsManagement\Administrator\Helper\SportsManagementHelper;
 use Diddipoeler\Component\SportsManagement\Administrator\Model\MatchesModel;
 use Diddipoeler\Component\SportsManagement\Administrator\Model\ProjectModel;
+use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Diddipoeler\Component\SportsManagement\Administrator\Service\MatchCertificationService;
 use Diddipoeler\Component\SportsManagement\Administrator\Service\SportsManagementAdministratorApplicationResolver;
 use Joomla\CMS\Application\CMSApplicationInterface;
@@ -154,6 +155,9 @@ final class HtmlView extends BaseHtmlView
             ?? ''
         );
         $this->project_art_id = (int) ($this->projectws->project_art_id ?? 0);
+        // NÖ Faustballverband: beglaubigt wird nur beim Faustball.
+        $this->isCertifier = $this->isCertifier
+            && FaustballHelper::isSportsType($this->projectws->sports_type_name);
 
         $seasonId = (int) ($this->projectws->season_id ?? 0);
         if ($seasonId > 0) {
@@ -227,7 +231,7 @@ final class HtmlView extends BaseHtmlView
             // NÖ Faustballverband: beim Faustball alle Sportstätten anbieten.
             $this->model->getPlaygroundOptions(
                 $allProjectTeams,
-                ($this->projectws->sports_type_name ?? '') === 'COM_SPORTSMANAGEMENT_ST_FAUSTBALL'
+                FaustballHelper::isSportsType($this->projectws->sports_type_name ?? '')
             )
         );
 

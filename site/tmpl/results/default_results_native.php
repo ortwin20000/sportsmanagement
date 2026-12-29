@@ -41,6 +41,8 @@ $logoType = (int) ($this->config['show_logo_small'] ?? 0);
 $modalMode = (int) ($this->overallconfig['use_jquery_modal'] ?? 0);
 $teamsAsReferees = !empty($this->project->teams_as_referees);
 
+// NÖ Faustballverband: die Spalte „Beglaubigt“ gibt es nur beim Faustball.
+$showCertification = \Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper::isProject((int) ($this->project->id ?? 0));
 $this->getDocument()->getWebAssetManager()->useStyle('fontawesome');
 
 $baseColumns = 3; // home, score, away
@@ -53,7 +55,7 @@ $extraColumns = (int) $showMatchNumber
     + (int) $showReferee
     + (int) $showScoresheet
     + (int) $showAttendance
-    + 1 // Beglaubigung
+    + (int) $showCertification
     + (int) $showComments;
 $columnCount = $baseColumns + $extraColumns;
 ?>

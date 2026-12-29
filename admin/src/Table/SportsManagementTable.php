@@ -12,6 +12,7 @@ namespace Diddipoeler\Component\SportsManagement\Administrator\Table;
 
 \defined('_JEXEC') or die;
 
+use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Diddipoeler\Component\SportsManagement\Administrator\Helper\SportsManagementDatabaseResolver;
 use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseInterface;
@@ -96,7 +97,8 @@ abstract class SportsManagementTable extends Table
         // NÖ Faustballverband, Spielgemeinschaft: die Mehrfachauswahl wird als kommagetrennte
         // Liste gespeichert. Arrays würde Joomla beim Speichern überspringen.
         foreach (['merge_clubs', 'merge_teams'] as $field) {
-            if (!in_array($field, $ignoredFields, true) && isset($src[$field]) && is_array($src[$field])) {
+            if (!in_array($field, $ignoredFields, true) && isset($src[$field]) && is_array($src[$field])
+                && FaustballHelper::isInstalled($this->getDatabase())) {
                 $src[$field] = implode(',', array_filter(array_map('intval', $src[$field])));
             }
         }

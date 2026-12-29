@@ -171,7 +171,8 @@ class ResultsrankingModel extends SportsManagementProjectModel
         // NÖ Faustballverband: bei Divisionsligen zusätzlich zur Gesamttabelle
         // die Tabellen der Divisionen (Ebene 2) zeigen.
         if (static::class === self::class && $divisionId === 0
-            && (string) ($project->project_type ?? '') === 'DIVISIONS_LEAGUE') {
+            && (string) ($project->project_type ?? '') === 'DIVISIONS_LEAGUE'
+            && \Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper::isProject($projectId, $this->getDatabase())) {
             $divisionRankings = RankingCalculationAdapter::calculate(
                 $rankingModel,
                 $project,
@@ -242,6 +243,7 @@ class ResultsrankingModel extends SportsManagementProjectModel
                 MatrixPresentationHelper::teams($matrixTeams),
                 // Wie in der Ergebnisansicht: Einstellung „Spielberichtsbogen anzeigen“.
                 !empty($rankingModel->getTemplateConfig('results')['show_scoresheet'])
+                    && \Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper::isProject($projectId, $this->getDatabase())
             ),
             'standings' => CombinedRankingPresentationHelper::standings(
                 (array) ($rankings['currentRanking'] ?? []),

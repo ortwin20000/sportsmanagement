@@ -13,6 +13,7 @@ namespace Diddipoeler\Component\SportsManagement\Site\Model;
 
 use Diddipoeler\Component\SportsManagement\Site\Service\SiteModelFactory;
 use Diddipoeler\Component\SportsManagement\Administrator\Helper\SportsManagementDateHelper;
+use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Diddipoeler\Component\SportsManagement\Administrator\Service\MatchCertificationService;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -119,6 +120,9 @@ final class ResultsEditModel extends SportsManagementModel
             $app->getIdentity(),
             Factory::getContainer()->get(DatabaseInterface::class)
         );
+
+        // NÖ Faustballverband: beglaubigt wird nur beim Faustball.
+        $isCertifier = $isCertifier && FaustballHelper::isProject($input->getInt('p', 0), $db);
 
         foreach ($matchIds as $matchId) {
             // Never trust a hidden POST flag to select the scoring algorithm:

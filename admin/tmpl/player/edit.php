@@ -10,6 +10,7 @@
 
 \defined('_JEXEC') or die;
 
+use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -17,14 +18,40 @@ use Joomla\CMS\Router\Route;
 HTMLHelper::_('behavior.formvalidator');
 HTMLHelper::_('behavior.keepalive');
 
-$renderFields = static function (array $fields): void {
+// NÖ Faustballverband: Schiedsrichter- und Trainerausweis nur, wenn bei der Person Faustball eingestellt ist.
+$faustballFields = ['referee_type', 'referee_valid', 'coach_type', 'coach_valid'];
+$faustballIds = FaustballHelper::sportsTypeIds();
+$sportsTypeField = $this->form->getField('sports_type_id', 'request');
+$faustballShowOn = '';
+
+if ($faustballIds !== [] && $sportsTypeField) {
+    $this->getDocument()->getWebAssetManager()->useScript('showon');
+    $faustballShowOn = htmlspecialchars((string) json_encode([[
+        'field' => $sportsTypeField->name,
+        'values' => array_map('strval', $faustballIds),
+        'sign' => '=',
+        'op' => '',
+    ]]), ENT_QUOTES, 'UTF-8');
+}
+
+$renderFields = static function (array $fields) use ($faustballFields, $faustballShowOn): void {
     foreach ($fields as $field) {
+        $showOn = '';
+
+        if (in_array((string) $field->fieldname, $faustballFields, true)) {
+            if ($faustballShowOn === '') {
+                continue;
+            }
+
+            $showOn = ' data-showon="' . $faustballShowOn . '"';
+        }
+
         if (strtolower((string) $field->type) === 'hidden') {
             echo $field->input;
             continue;
         }
         ?>
-        <div class="control-group mb-3">
+        <div class="control-group mb-3"<?php echo $showOn; ?>>
             <div class="control-label"><?php echo $field->label; ?></div>
             <div class="controls"><?php echo $field->input; ?></div>
         </div>

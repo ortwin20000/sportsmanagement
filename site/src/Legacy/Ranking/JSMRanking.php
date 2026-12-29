@@ -872,10 +872,10 @@ In that case, $data wont be affected
 
  //echo '<pre>'.print_r($data->_teams,true).'</pre>';
  //echo '<pre>'.print_r($data->_matches,true).'</pre>';
-		// NÖ Faustballverband: auch ohne Spiele nach den Kriterien sortieren.
+		// NÖ Faustballverband: beim Faustball auch ohne Spiele nach den Kriterien sortieren.
 		if ( sizeof($data->_matches) == 0 )
 		{
-		self::$_use_finaltablerank = 0;
+		self::$_use_finaltablerank = $sports_type_name == 'COM_SPORTSMANAGEMENT_ST_FAUSTBALL' ? 0 : 1;
 		}
 
         foreach( $data->_teams as $key => $value )

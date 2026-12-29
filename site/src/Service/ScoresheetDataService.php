@@ -51,10 +51,14 @@ final class ScoresheetDataService
                 $fields['Spielernummer' . $side . $position] = self::text($player->knvbnr ?? null);
             }
         }
+        // NÖ Faustballverband: beim Faustball eine Vorlage für alle Satzanzahlen.
+        if (($match->sports_type_name ?? '') === 'COM_SPORTSMANAGEMENT_ST_FAUSTBALL') {
+            return ['fields' => $fields, 'template' => 'Spielbericht.pdf'];
+        }
+
         return [
-            'fields' => $fields,
-            // NÖ Faustballverband: eine Vorlage für alle Satzanzahlen.
-            'template' => 'Spielbericht.pdf',
+            'fields' => $fields + ['Anschreiber' => '', 'Linienrichter1' => '', 'Linienrichter2' => ''],
+            'template' => (int) ($match->game_parts ?? 0) <= 3 ? 'Spielbericht_3.pdf' : 'Spielbericht_5.pdf',
         ];
     }
 

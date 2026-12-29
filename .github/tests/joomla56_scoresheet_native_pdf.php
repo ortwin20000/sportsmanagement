@@ -42,10 +42,18 @@ namespace {
         'referee' => 'CI Referee',
     ];
     $players = array_fill(0, 10, (object) ['lastname' => 'Player', 'firstname' => 'Test', 'knvbnr' => 123]);
-    foreach ([3, 5] as $parts) {
+    // Faustball nutzt eine Vorlage, alle anderen Sportarten je nach Satzanzahl.
+    $cases = [
+        ['COM_SPORTSMANAGEMENT_ST_FAUSTBALL', 3, 'Spielbericht.pdf'],
+        ['COM_SPORTSMANAGEMENT_ST_FAUSTBALL', 5, 'Spielbericht.pdf'],
+        ['COM_SPORTSMANAGEMENT_ST_VOLLEYBALL', 3, 'Spielbericht_3.pdf'],
+        ['COM_SPORTSMANAGEMENT_ST_VOLLEYBALL', 5, 'Spielbericht_5.pdf'],
+    ];
+    foreach ($cases as [$sport, $parts, $template]) {
+        $match->sports_type_name = $sport;
         $match->game_parts = $parts;
         $form = ScoresheetDataService::prepare($match, $players, $players);
-        if ($form['template'] !== 'Spielbericht.pdf'
+        if ($form['template'] !== $template
             || $form['fields']['SpielerA8'] !== 'Player Test'
             || isset($form['fields']['SpielerA9']) || isset($form['fields']['SpielerB9'])
             || $form['fields']['Spielnummer'] !== '42') {
@@ -78,5 +86,5 @@ namespace {
         || in_array($legacy, get_included_files(), true)) {
         throw new \RuntimeException('Native score sheet dependency initialization failed.');
     }
-    echo "Both scoresheet PDF forms rendered successfully.\n";
+    echo "All scoresheet PDF forms rendered successfully.\n";
 }
