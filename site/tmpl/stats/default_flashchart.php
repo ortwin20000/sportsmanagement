@@ -10,9 +10,13 @@
 
 \defined('_JEXEC') or die;
 
+use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Joomla\CMS\Language\Text;
 
-$this->tips = [Text::_('COM_SPORTSMANAGEMENT_TEAMSTATS_GOALS_STATISTIC')];
+// Faustball zählt Sätze statt Tore.
+$suffix = FaustballHelper::isProject((int) ($this->project->id ?? 0)) ? '_FAUSTBALL' : '';
+
+$this->tips = [Text::_('COM_SPORTSMANAGEMENT_TEAMSTATS_GOALS_STATISTIC' . $suffix)];
 echo $this->loadTemplate('jsm_tips');
 
 $labels = array_map(

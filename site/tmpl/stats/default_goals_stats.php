@@ -13,9 +13,13 @@
 
 \defined('_JEXEC') or die;
 
+use Diddipoeler\Component\SportsManagement\Administrator\Helper\FaustballHelper;
 use Joomla\CMS\Language\Text;
 
-$this->tips = [Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS')];
+// Faustball zählt Sätze statt Tore.
+$suffix = FaustballHelper::isProject((int) ($this->project->id ?? 0)) ? '_FAUSTBALL' : '';
+
+$this->tips = [Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS' . $suffix)];
 echo $this->loadTemplate('jsm_tips');
 
 $playedMatches = max(0, (int) ($this->totals->playedmatches ?? 0));
@@ -38,41 +42,41 @@ $perMatchday = static fn (int $value): float|int =>
     <table class="<?php echo $this->escape($tableClass); ?>">
         <tbody>
             <tr class="sectiontableentry1">
-                <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_TOTAL'); ?>:</td>
+                <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_TOTAL' . $suffix); ?>:</td>
                 <td class="statvalue"><?php echo $sumGoals; ?></td>
             </tr>
             <tr class="sectiontableentry2">
-                <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_TOTAL_PER_MATCHDAY'); ?>:</td>
+                <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_TOTAL_PER_MATCHDAY' . $suffix); ?>:</td>
                 <td class="statvalue"><?php echo $perMatchday($sumGoals); ?></td>
             </tr>
             <tr class="sectiontableentry1">
-                <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_TOTAL_PER_MATCH'); ?>:</td>
+                <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_TOTAL_PER_MATCH' . $suffix); ?>:</td>
                 <td class="statvalue"><?php echo $perMatch($sumGoals); ?></td>
             </tr>
 
             <?php if (!empty($this->config['home_away_stats'])) : ?>
                 <tr class="sectiontableentry2">
-                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_HOME'); ?></td>
+                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_HOME' . $suffix); ?></td>
                     <td class="statvalue"><?php echo $homeGoals; ?></td>
                 </tr>
                 <tr class="sectiontableentry1">
-                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_HOME_PER_MATCHDAY'); ?>:</td>
+                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_HOME_PER_MATCHDAY' . $suffix); ?>:</td>
                     <td class="statvalue"><?php echo $perMatchday($homeGoals); ?></td>
                 </tr>
                 <tr class="sectiontableentry2">
-                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_HOME_PER_MATCH'); ?>:</td>
+                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_HOME_PER_MATCH' . $suffix); ?>:</td>
                     <td class="statvalue"><?php echo $perMatch($homeGoals); ?></td>
                 </tr>
                 <tr class="sectiontableentry1">
-                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_AWAY'); ?></td>
+                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_AWAY' . $suffix); ?></td>
                     <td class="statvalue"><?php echo $awayGoals; ?></td>
                 </tr>
                 <tr class="sectiontableentry2">
-                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_AWAY_PER_MATCHDAY'); ?>:</td>
+                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_AWAY_PER_MATCHDAY' . $suffix); ?>:</td>
                     <td class="statvalue"><?php echo $perMatchday($awayGoals); ?></td>
                 </tr>
                 <tr class="sectiontableentry1">
-                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_AWAY_PER_MATCH'); ?>:</td>
+                    <td class="statlabel"><?php echo Text::_('COM_SPORTSMANAGEMENT_STATS_GOALS_AWAY_PER_MATCH' . $suffix); ?>:</td>
                     <td class="statvalue"><?php echo $perMatch($awayGoals); ?></td>
                 </tr>
             <?php endif; ?>
