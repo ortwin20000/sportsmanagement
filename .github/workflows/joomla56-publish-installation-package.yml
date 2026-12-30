@@ -17,13 +17,49 @@ concurrency:
   group: joomla56-publish-${{ github.sha }}
   cancel-in-progress: false
 jobs:
+  verify-frontend:
+    if: github.ref == 'refs/heads/joomla5-6'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Gate verified candidates on native frontend and asset regressions
+        run: |
+          set -euo pipefail
+          python3 .github/tests/joomla56_component_version_contract.py
+          php .github/scripts/check-php-function-docs.php site/src/View/Rankingplayerbillard/HtmlView.php
+          php .github/tests/joomla56_frontend_icons.php
+          php .github/tests/joomla56_shared_icon_document.php
+          php .github/tests/joomla56_site_document_assets.php
+          php .github/tests/joomla56_prediction_icon_navigation.php
+          php .github/tests/joomla56_prediction_native_presentation.php
+          php .github/tests/joomla56_tournament_tree_native_view.php
+          php .github/tests/joomla56_uefa_native_view.php
+          php .github/tests/joomla56_matrix_native_template.php
+          php .github/tests/joomla56_resultsmatrix_native_view.php
+          php .github/tests/joomla56_alltime_ranking_presentation.php
+          php .github/tests/joomla56_ranking_frontend_presentation.php
   verify-installation:
+    needs: verify-frontend
     if: github.ref == 'refs/heads/joomla5-6'
     uses: ./.github/workflows/joomla56-real-installation.yml
     permissions:
       contents: read
+  verify-rc1-upgrade:
+    needs: verify-frontend
+    if: github.ref == 'refs/heads/joomla5-6'
+    uses: ./.github/workflows/joomla56-direct-rc1-upgrade.yml
+    permissions:
+      contents: read
   publish:
-    needs: verify-installation
+    needs: [verify-installation, verify-rc1-upgrade]
     if: github.ref == 'refs/heads/joomla5-6'
     runs-on: ubuntu-latest
     permissions:
@@ -89,6 +125,17 @@ jobs:
         working-directory: dist
         run: |
           sha256sum com_sportsmanagement-component-only-joomla5-6.zip pkg_sportsmanagement_modules-joomla5-6.zip > split-packages.sha256
+      - name: Retrieve checksums from both direct RC1 upgrade tests
+        uses: actions/download-artifact@v4
+        with:
+          pattern: rc1-upgrade-checksums-*
+          path: direct-upgrades
+      - name: Match release ZIPs against direct upgrades on Joomla 5 and 6
+        run: |
+          set -euo pipefail
+          for joomla in 5 6; do
+            diff -u dist/split-packages.sha256 "direct-upgrades/rc1-upgrade-checksums-$joomla/rc1-upgrade.sha256"
+          done
       - name: Determine release identity from verified archives
         id: identity
         shell: bash
@@ -134,13 +181,16 @@ jobs:
           The optional module package requires an enabled SportsManagement component
           version 4.24.03 or newer. Install or update the component first.
           The component and module package have independently tracked release versions.
-          This verified development candidate has a commit-specific tag; package versions are unchanged.
+          This verified development candidate has a commit-specific tag; its package versions are taken from the verified installer manifests.
           A GitHub release draft is optional and is not public until explicitly published.
           Candidate installer manifests use an empty update feed rather than historical
           source-archive URLs. Publish a separately approved versioned release and
           verify its actual installers before activating automatic updates.
           The release archives match the SHA-256 checksums of all eight successful
           Joomla 5/6 installation, reinstall, 4.24.03 upgrade and split-migration test jobs.
+          Two additional direct upgrades start from the published, SHA-256-pinned RC1
+          installers and check that component-only updates preserve linked sports data,
+          image BLOBs, module settings and module files, and native frontend HTTP routes.
           The upgrade checks verify deletion of unchanged retired module helper files,
           preservation of locally modified and unknown files, and isolation of a
           component-only update. The tests also verify that removed component
@@ -179,7 +229,7 @@ jobs:
       - name: Record verified candidate status
         run: |
           echo '## Verified Joomla 5/6 split release candidate' >> "$GITHUB_STEP_SUMMARY"
-          echo 'Download joomla56-verified-split-candidate from this run. All eight installation checks passed.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Download joomla56-verified-split-candidate from this run. All eight installation checks and both direct RC1 upgrades passed.' >> "$GITHUB_STEP_SUMMARY"
           echo 'A public release has not been published; the optional draft requires a manual run and release write permission.' >> "$GITHUB_STEP_SUMMARY"
   draft:
     needs: publish

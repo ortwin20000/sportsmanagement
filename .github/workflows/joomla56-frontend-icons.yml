@@ -1,0 +1,486 @@
+name: Joomla 5/6 frontend icons
+
+on:
+  push:
+    branches: [joomla5-6]
+    paths:
+      - 'site/src/Helper/IconHelper.php'
+      - 'site/tmpl/clubinfo/default_clubinfo.php'
+      - 'site/tmpl/teaminfo/default_teaminfo.php'
+      - 'site/tmpl/teaminfo/default_teamseasons.php'
+      - 'site/tmpl/roster/default_players.php'
+      - 'site/tmpl/roster/default_players_small_bore_rifle.php'
+      - 'site/tmpl/roster/default_players_card.php'
+      - 'site/tmpl/roster/default_players_johncage.php'
+      - 'site/tmpl/roster/default_staff.php'
+      - 'site/tmpl/roster/default_staff_card.php'
+      - 'site/tmpl/roster/default_staff_johncage.php'
+      - 'site/tmpl/roster/default_person_player.php'
+      - 'site/tmpl/player/default_info.php'
+      - 'site/tmpl/player/default_playercareer.php'
+      - 'site/tmpl/clubplan/default_datenav.php'
+      - 'site/tmpl/clubplan/default_matches.php'
+      - 'site/tmpl/clubplan/default_matches_sorted_by_date.php'
+      - 'site/tmpl/matchreport/default_details.php'
+      - 'site/tmpl/matchreport/default_commentary.php'
+      - 'site/tmpl/matchreport/default_events_ticker.php'
+      - 'site/src/View/Clubinfo/HtmlView.php'
+      - 'site/src/View/Teaminfo/HtmlView.php'
+      - 'site/src/View/Roster/HtmlView.php'
+      - 'site/src/View/Player/HtmlView.php'
+      - 'site/src/View/Clubplan/HtmlView.php'
+      - 'site/src/View/Matchreport/HtmlView.php'
+      - 'site/tmpl/roster/default_players_tabletennis.php'
+      - 'site/tmpl/stats/default_stats.php'
+      - 'site/tmpl/stats/default_attendance_stats.php'
+      - 'site/tmpl/teamstats/default_stats.php'
+      - 'site/tmpl/teamstats/default_attendance_stats.php'
+      - 'site/tmpl/statsrankingteams/default_stats.php'
+      - 'site/tmpl/curve/default_sectionheader.php'
+      - 'site/tmpl/hitlist/default_items.php'
+      - 'site/tmpl/nextmatch/default_details.php'
+      - 'site/tmpl/nextmatch/default_stats.php'
+      - 'site/tmpl/rosteralltime/default_players.php'
+      - 'site/tmpl/rosteralltime/default_players_tab.php'
+      - 'site/tmpl/event/default.php'
+      - 'site/tmpl/resultsranking/default.php'
+      - 'site/tmpl/resultsmatrix/default.php'
+      - 'site/tmpl/resultsrankingmatrix/default.php'
+      - 'site/tmpl/rankingmatrix/default.php'
+      - 'site/tmpl/matrix/default.php'
+      - 'site/src/View/Stats/HtmlView.php'
+      - 'site/src/View/Teamstats/HtmlView.php'
+      - 'site/src/View/Statsrankingteams/HtmlView.php'
+      - 'site/src/View/Curve/HtmlView.php'
+      - 'site/src/View/Hitlist/HtmlView.php'
+      - 'site/src/View/Nextmatch/HtmlView.php'
+      - 'site/src/View/Rosteralltime/HtmlView.php'
+      - 'site/src/View/Event/HtmlView.php'
+      - 'site/src/View/Resultsranking/HtmlView.php'
+      - 'site/src/View/Rankingmatrix/HtmlView.php'
+      - 'site/src/View/Resultsmatrix/HtmlView.php'
+      - 'site/src/View/Resultsrankingmatrix/HtmlView.php'
+      - 'site/src/View/Matrix/HtmlView.php'
+      - '.github/tests/joomla56-event-playground-google-compat-site.php'
+      - '.github/tests/joomla56_native_competition_layouts.php'
+      - 'site/tmpl/allclubs/default.php'
+      - 'site/tmpl/allclubs/default_items.php'
+      - 'site/tmpl/allteams/default.php'
+      - 'site/tmpl/allteams/default_items.php'
+      - 'site/tmpl/allpersons/default.php'
+      - 'site/tmpl/allpersons/default_items.php'
+      - 'site/tmpl/allprojects/default.php'
+      - 'site/tmpl/allprojects/default_items.php'
+      - 'site/tmpl/allleagues/default.php'
+      - 'site/tmpl/allleagues/default_items.php'
+      - 'site/tmpl/allplaygrounds/default.php'
+      - 'site/tmpl/allplaygrounds/default_items.php'
+      - 'site/tmpl/staff/default_info.php'
+      - 'site/tmpl/referee/default_info.php'
+      - 'site/tmpl/staff/default_career.php'
+      - 'site/tmpl/referee/default_career.php'
+      - 'site/tmpl/playground/default_playground.php'
+      - 'site/tmpl/playground/default_teams.php'
+      - 'site/tmpl/clubs/default_clubs.php'
+      - 'site/tmpl/teams/default_teams.php'
+      - 'site/tmpl/referees/default_referees.php'
+      - 'site/tmpl/leaguechampionoverview/default.php'
+      - 'site/tmpl/allprojectrounds/default_results_all.php'
+      - 'site/src/View/Allclubs/HtmlView.php'
+      - 'site/src/View/Allteams/HtmlView.php'
+      - 'site/src/View/Allpersons/HtmlView.php'
+      - 'site/src/View/Allprojects/HtmlView.php'
+      - 'site/src/View/Allleagues/HtmlView.php'
+      - 'site/src/View/Allplaygrounds/HtmlView.php'
+      - 'site/src/View/Staff/HtmlView.php'
+      - 'site/src/View/Referee/HtmlView.php'
+      - 'site/src/View/Referees/HtmlView.php'
+      - 'site/src/View/Playground/HtmlView.php'
+      - 'site/src/View/Clubs/HtmlView.php'
+      - 'site/src/View/Teams/HtmlView.php'
+      - 'site/src/View/Allprojectrounds/HtmlView.php'
+      - 'site/src/View/Leaguechampionoverview/HtmlView.php'
+      - 'site/tmpl/predictionheading/default_predictionheading.php'
+      - 'site/tmpl/predictionentry/default_view_tippentry_do.php'
+      - 'site/tmpl/predictionentry/default_view_not_member.php'
+      - 'site/tmpl/predictionentry/default_view_tippentry_done.php'
+      - 'site/tmpl/predictionranking/default_ranking.php'
+      - 'site/tmpl/predictionresults/default_results.php'
+      - 'site/tmpl/predictionresults/default_show_help.php'
+      - 'site/tmpl/predictionrules/default_info.php'
+      - 'site/tmpl/predictionuser/edit.php'
+      - 'site/tmpl/predictionuser/default_rankflashchart.php'
+      - 'site/tmpl/predictionuser/default_pointsflashchart.php'
+      - 'site/tmpl/predictionusers/default_rankflashchart.php'
+      - 'site/tmpl/predictionusers/default_pointsflashchart.php'
+      - 'site/tmpl/predictionusers/default_info.php'
+      - 'site/tmpl/predictionusers/default.php'
+      - 'site/tmpl/predictionuser/default.php'
+      - 'site/src/View/SportsManagementPredictionHtmlView.php'
+      - 'site/tmpl/jltournamenttree/default.php'
+      - 'site/tmpl/tournamentbracket/default.php'
+      - 'site/tmpl/treetonode/default_treetonode.php'
+      - 'site/tmpl/teamstree/default.php'
+      - 'site/src/View/Jltournamenttree/HtmlView.php'
+      - 'site/src/View/Tournamentbracket/HtmlView.php'
+      - 'site/src/View/Treetonode/HtmlView.php'
+      - 'site/src/View/Teamstree/HtmlView.php'
+      - '.github/tests/joomla56_prediction_icon_navigation.php'
+      - 'site/tmpl/eventsranking/default_eventsrank.php'
+      - 'site/tmpl/statsranking/default_stats.php'
+      - 'site/tmpl/rivals/default_rivals.php'
+      - 'site/tmpl/teamplan/default_matches_native.php'
+      - 'site/tmpl/rankingalltime/default_rankingheading.php'
+      - 'site/tmpl/rankingalltime/default_rankingnav.php'
+      - 'site/tmpl/teamplan/default.php'
+      - 'site/tmpl/teamplan/default_sectionheader.php'
+      - 'site/src/Helper/TeamplanMatchPresentationHelper.php'
+      - 'site/tmpl/rankingplayerbillard/default.php'
+      - 'site/tmpl/uefawertung/default.php'
+      - 'site/tmpl/billardlivegames/default.php'
+      - 'site/tmpl/sishandball/default.php'
+      - 'site/tmpl/globalviews/default_backbutton.php'
+      - 'site/tmpl/globalviews/default_projectnavigation.php'
+      - 'site/tmpl/globalviews/default_projectheading.php'
+      - 'site/tmpl/globalviews/default_footer.php'
+      - 'site/tmpl/globalviews/default_jsm_tips.php'
+      - 'site/tmpl/globalviews/default_jsm_warnings.php'
+      - 'site/tmpl/globalviews/default_jsm_notes.php'
+      - 'site/tmpl/globalviews/default_googlemap.php'
+      - 'site/src/View/SportsManagementHtmlView.php'
+      - 'site/src/View/Sishandball/HtmlView.php'
+      - 'site/src/View/Rankingplayerbillard/HtmlView.php'
+      - '.github/tests/joomla56_shared_icon_document.php'
+      - '.github/tests/joomla56_prediction_native_presentation.php'
+      - '.github/tests/joomla56_tournament_tree_native_view.php'
+      - '.github/tests/joomla56_alltime_ranking_presentation.php'
+      - '.github/tests/joomla56_frontend_icons.php'
+      - '.github/workflows/joomla56-frontend-icons.yml'
+  pull_request:
+    paths:
+      - 'site/src/Helper/IconHelper.php'
+      - 'site/tmpl/clubinfo/default_clubinfo.php'
+      - 'site/tmpl/teaminfo/default_teaminfo.php'
+      - 'site/tmpl/teaminfo/default_teamseasons.php'
+      - 'site/tmpl/roster/default_players.php'
+      - 'site/tmpl/roster/default_players_small_bore_rifle.php'
+      - 'site/tmpl/roster/default_players_card.php'
+      - 'site/tmpl/roster/default_players_johncage.php'
+      - 'site/tmpl/roster/default_staff.php'
+      - 'site/tmpl/roster/default_staff_card.php'
+      - 'site/tmpl/roster/default_staff_johncage.php'
+      - 'site/tmpl/roster/default_person_player.php'
+      - 'site/tmpl/player/default_info.php'
+      - 'site/tmpl/player/default_playercareer.php'
+      - 'site/tmpl/clubplan/default_datenav.php'
+      - 'site/tmpl/clubplan/default_matches.php'
+      - 'site/tmpl/clubplan/default_matches_sorted_by_date.php'
+      - 'site/tmpl/matchreport/default_details.php'
+      - 'site/tmpl/matchreport/default_commentary.php'
+      - 'site/tmpl/matchreport/default_events_ticker.php'
+      - 'site/src/View/Clubinfo/HtmlView.php'
+      - 'site/src/View/Teaminfo/HtmlView.php'
+      - 'site/src/View/Roster/HtmlView.php'
+      - 'site/src/View/Player/HtmlView.php'
+      - 'site/src/View/Clubplan/HtmlView.php'
+      - 'site/src/View/Matchreport/HtmlView.php'
+      - 'site/tmpl/roster/default_players_tabletennis.php'
+      - 'site/tmpl/stats/default_stats.php'
+      - 'site/tmpl/stats/default_attendance_stats.php'
+      - 'site/tmpl/teamstats/default_stats.php'
+      - 'site/tmpl/teamstats/default_attendance_stats.php'
+      - 'site/tmpl/statsrankingteams/default_stats.php'
+      - 'site/tmpl/curve/default_sectionheader.php'
+      - 'site/tmpl/hitlist/default_items.php'
+      - 'site/tmpl/nextmatch/default_details.php'
+      - 'site/tmpl/nextmatch/default_stats.php'
+      - 'site/tmpl/rosteralltime/default_players.php'
+      - 'site/tmpl/rosteralltime/default_players_tab.php'
+      - 'site/tmpl/event/default.php'
+      - 'site/tmpl/resultsranking/default.php'
+      - 'site/tmpl/resultsmatrix/default.php'
+      - 'site/tmpl/resultsrankingmatrix/default.php'
+      - 'site/tmpl/rankingmatrix/default.php'
+      - 'site/tmpl/matrix/default.php'
+      - 'site/src/View/Stats/HtmlView.php'
+      - 'site/src/View/Teamstats/HtmlView.php'
+      - 'site/src/View/Statsrankingteams/HtmlView.php'
+      - 'site/src/View/Curve/HtmlView.php'
+      - 'site/src/View/Hitlist/HtmlView.php'
+      - 'site/src/View/Nextmatch/HtmlView.php'
+      - 'site/src/View/Rosteralltime/HtmlView.php'
+      - 'site/src/View/Event/HtmlView.php'
+      - 'site/src/View/Resultsranking/HtmlView.php'
+      - 'site/src/View/Rankingmatrix/HtmlView.php'
+      - 'site/src/View/Resultsmatrix/HtmlView.php'
+      - 'site/src/View/Resultsrankingmatrix/HtmlView.php'
+      - 'site/src/View/Matrix/HtmlView.php'
+      - '.github/tests/joomla56-event-playground-google-compat-site.php'
+      - '.github/tests/joomla56_native_competition_layouts.php'
+      - 'site/tmpl/allclubs/default.php'
+      - 'site/tmpl/allclubs/default_items.php'
+      - 'site/tmpl/allteams/default.php'
+      - 'site/tmpl/allteams/default_items.php'
+      - 'site/tmpl/allpersons/default.php'
+      - 'site/tmpl/allpersons/default_items.php'
+      - 'site/tmpl/allprojects/default.php'
+      - 'site/tmpl/allprojects/default_items.php'
+      - 'site/tmpl/allleagues/default.php'
+      - 'site/tmpl/allleagues/default_items.php'
+      - 'site/tmpl/allplaygrounds/default.php'
+      - 'site/tmpl/allplaygrounds/default_items.php'
+      - 'site/tmpl/staff/default_info.php'
+      - 'site/tmpl/referee/default_info.php'
+      - 'site/tmpl/staff/default_career.php'
+      - 'site/tmpl/referee/default_career.php'
+      - 'site/tmpl/playground/default_playground.php'
+      - 'site/tmpl/playground/default_teams.php'
+      - 'site/tmpl/clubs/default_clubs.php'
+      - 'site/tmpl/teams/default_teams.php'
+      - 'site/tmpl/referees/default_referees.php'
+      - 'site/tmpl/leaguechampionoverview/default.php'
+      - 'site/tmpl/allprojectrounds/default_results_all.php'
+      - 'site/src/View/Allclubs/HtmlView.php'
+      - 'site/src/View/Allteams/HtmlView.php'
+      - 'site/src/View/Allpersons/HtmlView.php'
+      - 'site/src/View/Allprojects/HtmlView.php'
+      - 'site/src/View/Allleagues/HtmlView.php'
+      - 'site/src/View/Allplaygrounds/HtmlView.php'
+      - 'site/src/View/Staff/HtmlView.php'
+      - 'site/src/View/Referee/HtmlView.php'
+      - 'site/src/View/Referees/HtmlView.php'
+      - 'site/src/View/Playground/HtmlView.php'
+      - 'site/src/View/Clubs/HtmlView.php'
+      - 'site/src/View/Teams/HtmlView.php'
+      - 'site/src/View/Allprojectrounds/HtmlView.php'
+      - 'site/src/View/Leaguechampionoverview/HtmlView.php'
+      - 'site/tmpl/predictionheading/default_predictionheading.php'
+      - 'site/tmpl/predictionentry/default_view_tippentry_do.php'
+      - 'site/tmpl/predictionentry/default_view_not_member.php'
+      - 'site/tmpl/predictionentry/default_view_tippentry_done.php'
+      - 'site/tmpl/predictionranking/default_ranking.php'
+      - 'site/tmpl/predictionresults/default_results.php'
+      - 'site/tmpl/predictionresults/default_show_help.php'
+      - 'site/tmpl/predictionrules/default_info.php'
+      - 'site/tmpl/predictionuser/edit.php'
+      - 'site/tmpl/predictionuser/default_rankflashchart.php'
+      - 'site/tmpl/predictionuser/default_pointsflashchart.php'
+      - 'site/tmpl/predictionusers/default_rankflashchart.php'
+      - 'site/tmpl/predictionusers/default_pointsflashchart.php'
+      - 'site/tmpl/predictionusers/default_info.php'
+      - 'site/tmpl/predictionusers/default.php'
+      - 'site/tmpl/predictionuser/default.php'
+      - 'site/src/View/SportsManagementPredictionHtmlView.php'
+      - 'site/tmpl/jltournamenttree/default.php'
+      - 'site/tmpl/tournamentbracket/default.php'
+      - 'site/tmpl/treetonode/default_treetonode.php'
+      - 'site/tmpl/teamstree/default.php'
+      - 'site/src/View/Jltournamenttree/HtmlView.php'
+      - 'site/src/View/Tournamentbracket/HtmlView.php'
+      - 'site/src/View/Treetonode/HtmlView.php'
+      - 'site/src/View/Teamstree/HtmlView.php'
+      - '.github/tests/joomla56_prediction_icon_navigation.php'
+      - 'site/tmpl/eventsranking/default_eventsrank.php'
+      - 'site/tmpl/statsranking/default_stats.php'
+      - 'site/tmpl/rivals/default_rivals.php'
+      - 'site/tmpl/teamplan/default_matches_native.php'
+      - 'site/tmpl/rankingalltime/default_rankingheading.php'
+      - 'site/tmpl/rankingalltime/default_rankingnav.php'
+      - 'site/tmpl/teamplan/default.php'
+      - 'site/tmpl/teamplan/default_sectionheader.php'
+      - 'site/src/Helper/TeamplanMatchPresentationHelper.php'
+      - 'site/tmpl/rankingplayerbillard/default.php'
+      - 'site/tmpl/uefawertung/default.php'
+      - 'site/tmpl/billardlivegames/default.php'
+      - 'site/tmpl/sishandball/default.php'
+      - 'site/tmpl/globalviews/default_backbutton.php'
+      - 'site/tmpl/globalviews/default_projectnavigation.php'
+      - 'site/tmpl/globalviews/default_projectheading.php'
+      - 'site/tmpl/globalviews/default_footer.php'
+      - 'site/tmpl/globalviews/default_jsm_tips.php'
+      - 'site/tmpl/globalviews/default_jsm_warnings.php'
+      - 'site/tmpl/globalviews/default_jsm_notes.php'
+      - 'site/tmpl/globalviews/default_googlemap.php'
+      - 'site/src/View/SportsManagementHtmlView.php'
+      - 'site/src/View/Sishandball/HtmlView.php'
+      - 'site/src/View/Rankingplayerbillard/HtmlView.php'
+      - '.github/tests/joomla56_shared_icon_document.php'
+      - '.github/tests/joomla56_prediction_native_presentation.php'
+      - '.github/tests/joomla56_tournament_tree_native_view.php'
+      - '.github/tests/joomla56_alltime_ranking_presentation.php'
+      - '.github/tests/joomla56_frontend_icons.php'
+      - '.github/workflows/joomla56-frontend-icons.yml'
+
+jobs:
+  frontend-icons:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+      - name: Lint updated frontend files
+        run: |
+          set -e
+          php -l site/src/Helper/IconHelper.php
+          php -l site/tmpl/clubinfo/default_clubinfo.php
+          php -l site/tmpl/teaminfo/default_teaminfo.php
+          php -l site/tmpl/teaminfo/default_teamseasons.php
+          php -l site/tmpl/roster/default_players.php
+          php -l site/tmpl/roster/default_players_small_bore_rifle.php
+          php -l site/tmpl/roster/default_players_card.php
+          php -l site/tmpl/roster/default_players_johncage.php
+          php -l site/tmpl/roster/default_staff.php
+          php -l site/tmpl/roster/default_staff_card.php
+          php -l site/tmpl/roster/default_staff_johncage.php
+          php -l site/tmpl/roster/default_person_player.php
+          php -l site/tmpl/player/default_info.php
+          php -l site/tmpl/player/default_playercareer.php
+          php -l site/tmpl/clubplan/default_datenav.php
+          php -l site/tmpl/clubplan/default_matches.php
+          php -l site/tmpl/clubplan/default_matches_sorted_by_date.php
+          php -l site/tmpl/matchreport/default_details.php
+          php -l site/tmpl/matchreport/default_commentary.php
+          php -l site/tmpl/matchreport/default_events_ticker.php
+          php -l site/src/View/Clubinfo/HtmlView.php
+          php -l site/src/View/Teaminfo/HtmlView.php
+          php -l site/src/View/Roster/HtmlView.php
+          php -l site/src/View/Player/HtmlView.php
+          php -l site/src/View/Clubplan/HtmlView.php
+          php -l site/src/View/Matchreport/HtmlView.php
+          php -l site/tmpl/roster/default_players_tabletennis.php
+          php -l site/tmpl/stats/default_stats.php
+          php -l site/tmpl/stats/default_attendance_stats.php
+          php -l site/tmpl/teamstats/default_stats.php
+          php -l site/tmpl/teamstats/default_attendance_stats.php
+          php -l site/tmpl/statsrankingteams/default_stats.php
+          php -l site/tmpl/curve/default_sectionheader.php
+          php -l site/tmpl/hitlist/default_items.php
+          php -l site/tmpl/nextmatch/default_details.php
+          php -l site/tmpl/nextmatch/default_stats.php
+          php -l site/tmpl/rosteralltime/default_players.php
+          php -l site/tmpl/rosteralltime/default_players_tab.php
+          php -l site/tmpl/event/default.php
+          php -l site/tmpl/resultsranking/default.php
+          php -l site/tmpl/resultsmatrix/default.php
+          php -l site/tmpl/resultsrankingmatrix/default.php
+          php -l site/tmpl/rankingmatrix/default.php
+          php -l site/tmpl/matrix/default.php
+          php -l site/src/View/Stats/HtmlView.php
+          php -l site/src/View/Teamstats/HtmlView.php
+          php -l site/src/View/Statsrankingteams/HtmlView.php
+          php -l site/src/View/Curve/HtmlView.php
+          php -l site/src/View/Hitlist/HtmlView.php
+          php -l site/src/View/Nextmatch/HtmlView.php
+          php -l site/src/View/Rosteralltime/HtmlView.php
+          php -l site/src/View/Event/HtmlView.php
+          php -l site/src/View/Resultsranking/HtmlView.php
+          php -l site/src/View/Rankingmatrix/HtmlView.php
+          php -l site/src/View/Resultsmatrix/HtmlView.php
+          php -l site/src/View/Resultsrankingmatrix/HtmlView.php
+          php -l site/src/View/Matrix/HtmlView.php
+          php -l .github/tests/joomla56-event-playground-google-compat-site.php
+          php -l .github/tests/joomla56_native_competition_layouts.php
+          php -l site/tmpl/allclubs/default.php
+          php -l site/tmpl/allclubs/default_items.php
+          php -l site/tmpl/allteams/default.php
+          php -l site/tmpl/allteams/default_items.php
+          php -l site/tmpl/allpersons/default.php
+          php -l site/tmpl/allpersons/default_items.php
+          php -l site/tmpl/allprojects/default.php
+          php -l site/tmpl/allprojects/default_items.php
+          php -l site/tmpl/allleagues/default.php
+          php -l site/tmpl/allleagues/default_items.php
+          php -l site/tmpl/allplaygrounds/default.php
+          php -l site/tmpl/allplaygrounds/default_items.php
+          php -l site/tmpl/staff/default_info.php
+          php -l site/tmpl/referee/default_info.php
+          php -l site/tmpl/staff/default_career.php
+          php -l site/tmpl/referee/default_career.php
+          php -l site/tmpl/playground/default_playground.php
+          php -l site/tmpl/playground/default_teams.php
+          php -l site/tmpl/clubs/default_clubs.php
+          php -l site/tmpl/teams/default_teams.php
+          php -l site/tmpl/referees/default_referees.php
+          php -l site/tmpl/leaguechampionoverview/default.php
+          php -l site/tmpl/allprojectrounds/default_results_all.php
+          php -l site/src/View/Allclubs/HtmlView.php
+          php -l site/src/View/Allteams/HtmlView.php
+          php -l site/src/View/Allpersons/HtmlView.php
+          php -l site/src/View/Allprojects/HtmlView.php
+          php -l site/src/View/Allleagues/HtmlView.php
+          php -l site/src/View/Allplaygrounds/HtmlView.php
+          php -l site/src/View/Staff/HtmlView.php
+          php -l site/src/View/Referee/HtmlView.php
+          php -l site/src/View/Referees/HtmlView.php
+          php -l site/src/View/Playground/HtmlView.php
+          php -l site/src/View/Clubs/HtmlView.php
+          php -l site/src/View/Teams/HtmlView.php
+          php -l site/src/View/Allprojectrounds/HtmlView.php
+          php -l site/src/View/Leaguechampionoverview/HtmlView.php
+          php -l site/tmpl/predictionheading/default_predictionheading.php
+          php -l site/tmpl/predictionentry/default_view_tippentry_do.php
+          php -l site/tmpl/predictionentry/default_view_not_member.php
+          php -l site/tmpl/predictionentry/default_view_tippentry_done.php
+          php -l site/tmpl/predictionranking/default_ranking.php
+          php -l site/tmpl/predictionresults/default_results.php
+          php -l site/tmpl/predictionresults/default_show_help.php
+          php -l site/tmpl/predictionrules/default_info.php
+          php -l site/tmpl/predictionuser/edit.php
+          php -l site/tmpl/predictionuser/default_rankflashchart.php
+          php -l site/tmpl/predictionuser/default_pointsflashchart.php
+          php -l site/tmpl/predictionusers/default_rankflashchart.php
+          php -l site/tmpl/predictionusers/default_pointsflashchart.php
+          php -l site/tmpl/predictionusers/default_info.php
+          php -l site/tmpl/predictionusers/default.php
+          php -l site/tmpl/predictionuser/default.php
+          php -l site/src/View/SportsManagementPredictionHtmlView.php
+          php -l site/tmpl/jltournamenttree/default.php
+          php -l site/tmpl/tournamentbracket/default.php
+          php -l site/tmpl/treetonode/default_treetonode.php
+          php -l site/tmpl/teamstree/default.php
+          php -l site/src/View/Jltournamenttree/HtmlView.php
+          php -l site/src/View/Tournamentbracket/HtmlView.php
+          php -l site/src/View/Treetonode/HtmlView.php
+          php -l site/src/View/Teamstree/HtmlView.php
+          php -l .github/tests/joomla56_prediction_icon_navigation.php
+          php -l site/tmpl/eventsranking/default_eventsrank.php
+          php -l site/tmpl/statsranking/default_stats.php
+          php -l site/tmpl/rivals/default_rivals.php
+          php -l site/tmpl/teamplan/default_matches_native.php
+          php -l site/tmpl/rankingalltime/default_rankingheading.php
+          php -l site/tmpl/rankingalltime/default_rankingnav.php
+          php -l site/tmpl/teamplan/default.php
+          php -l site/tmpl/teamplan/default_sectionheader.php
+          php -l site/src/Helper/TeamplanMatchPresentationHelper.php
+          php -l site/tmpl/rankingplayerbillard/default.php
+          php -l site/tmpl/uefawertung/default.php
+          php -l site/tmpl/billardlivegames/default.php
+          php -l site/tmpl/sishandball/default.php
+          php -l site/tmpl/globalviews/default_backbutton.php
+          php -l site/tmpl/globalviews/default_projectnavigation.php
+          php -l site/tmpl/globalviews/default_projectheading.php
+          php -l site/tmpl/globalviews/default_footer.php
+          php -l site/tmpl/globalviews/default_jsm_tips.php
+          php -l site/tmpl/globalviews/default_jsm_warnings.php
+          php -l site/tmpl/globalviews/default_jsm_notes.php
+          php -l site/tmpl/globalviews/default_googlemap.php
+          php -l site/src/View/SportsManagementHtmlView.php
+          php -l site/src/View/Sishandball/HtmlView.php
+          php -l site/src/View/Rankingplayerbillard/HtmlView.php
+          php -l .github/tests/joomla56_shared_icon_document.php
+          php -l .github/tests/joomla56_prediction_native_presentation.php
+          php -l .github/tests/joomla56_tournament_tree_native_view.php
+          php -l .github/tests/joomla56_alltime_ranking_presentation.php
+          php -l .github/tests/joomla56_frontend_icons.php
+      - name: Check icon rendering and view contracts
+        run: |
+          php .github/tests/joomla56_frontend_icons.php
+          php .github/tests/joomla56_prediction_icon_navigation.php
+          php .github/tests/joomla56_shared_icon_document.php
+          php .github/tests/joomla56_prediction_native_presentation.php
+          php .github/tests/joomla56_tournament_tree_native_view.php
+          php .github/tests/joomla56_alltime_ranking_presentation.php

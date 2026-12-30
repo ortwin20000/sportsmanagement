@@ -1,6 +1,6 @@
 <?php
 /**
- * Regression for Joomla 5/6 club editor configurable image folder fields.
+ * Regression for Joomla 5/6 club, league and project-team configurable image folder fields.
  *
  * @version    5.6.0
  * @author     SportsManagement contributors
@@ -192,5 +192,83 @@ namespace {
         }
     }
 
-    echo "Joomla 5/6 club edit image selector has valid logo/trikot folder types: OK\n";
+    // The league's main picture must follow the same component setting as clubs.
+    require dirname(__DIR__, 2) . '/admin/src/Model/LeagueModel.php';
+
+    $league = new \Diddipoeler\Component\SportsManagement\Administrator\Model\LeagueModel();
+    foreach ([
+        ['imageselect', 'imageselect'],
+        ['media', 'media'],
+        [' imageselect ', 'imageselect'],
+        ['0', 'media'],
+        ['unknown', 'media'],
+    ] as [$mediaTool, $expectedType]) {
+        \Joomla\CMS\Component\ComponentHelper::$mediaTool = $mediaTool;
+        $league->clubForm->fields = [
+            'picture' => ['type' => 'media'],
+            'cr_picture' => ['type' => 'text'],
+        ];
+        $form = $league->getForm();
+        if ($form->fields['picture'] !== [
+            'type' => $expectedType,
+            'targetfolder' => 'leagues',
+            'directory' => 'images/com_sportsmanagement/database/leagues',
+        ] || $form->fields['cr_picture'] !== ['type' => 'text']) {
+            throw new \RuntimeException('League editor image tool or folder mismatch: ' . $mediaTool);
+        }
+    }
+
+    $leagueXml = simplexml_load_file(dirname(__DIR__, 2) . '/admin/forms/league.xml');
+    $picture = $leagueXml === false ? [] : $leagueXml->xpath('//field[@name="picture"]');
+    if (count($picture ?: []) !== 1 || (string) $picture[0]['targetfolder'] !== 'leagues'
+        || (string) $picture[0]['directory'] !== 'images/com_sportsmanagement/database/leagues') {
+        throw new \RuntimeException('League XML form must retain the league logo folder.');
+    }
+
+    // Project team photos, club logos and both kits must use the selected tool.
+    require dirname(__DIR__, 2) . '/admin/src/Model/ProjectteamModel.php';
+
+    $projectTeam = new \Diddipoeler\Component\SportsManagement\Administrator\Model\ProjectteamModel();
+    $projectFolders = [
+        'logo_big' => ['clubs_large', 'clubs/large'],
+        'picture' => ['projectteams', 'projectteams'],
+        'trikot_home' => ['clubkits_home', 'clubs/trikot_home'],
+        'trikot_away' => ['clubkits_away', 'clubs/trikot_away'],
+    ];
+
+    foreach ([
+        ['imageselect', 'imageselect'],
+        ['media', 'media'],
+        [' imageselect ', 'imageselect'],
+        ['unknown', 'media'],
+    ] as [$mediaTool, $expectedType]) {
+        \Joomla\CMS\Component\ComponentHelper::$mediaTool = $mediaTool;
+        $projectTeam->clubForm->fields = array_fill_keys(array_keys($projectFolders), ['type' => 'media']);
+        $projectTeam->clubForm->fields['cr_picture'] = ['type' => 'text'];
+        $form = $projectTeam->getForm();
+        foreach ($projectFolders as $name => [$target, $folder]) {
+            if ($form->fields[$name] !== [
+                'type' => $expectedType,
+                'targetfolder' => $target,
+                'directory' => 'images/com_sportsmanagement/database/' . $folder,
+            ]) {
+                throw new \RuntimeException('Project-team image tool or folder mismatch: ' . $name);
+            }
+        }
+        if ($form->fields['cr_picture'] !== ['type' => 'text']) {
+            throw new \RuntimeException('Project-team copyright field must remain unchanged.');
+        }
+    }
+
+    $projectXml = simplexml_load_file(dirname(__DIR__, 2) . '/admin/forms/projectteam.xml');
+    foreach ($projectFolders as $name => [$target, $folder]) {
+        $fields = $projectXml === false ? [] : $projectXml->xpath('//field[@name="' . $name . '"]');
+        if (count($fields ?: []) !== 1 || (string) $fields[0]['targetfolder'] !== $target
+            || (string) $fields[0]['directory'] !== 'images/com_sportsmanagement/database/' . $folder
+            || isset($fields[0]['showon'])) {
+            throw new \RuntimeException('Project-team XML image field must be visible and use the correct folder: ' . $name);
+        }
+    }
+
+    echo "Joomla 5/6 club, league and project-team edit image selector has valid logo/trikot folder types: OK\n";
 }
