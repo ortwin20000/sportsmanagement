@@ -485,7 +485,7 @@ data-toggle="datetimepicker"
 					?>
 
 					<?php
-					$append = 'style="background-color:white"';
+					$append = '';
 					$append .= ' onchange="document.getElementById(\'cb' . $i . '\').checked=true" ';
 					?>
 					<?php if ($this->templateConfig['show_change_round'] == 1) { ?>
@@ -512,7 +512,7 @@ data-toggle="datetimepicker"
 						}
 
 
-						$append = 'style="background-color:white"';
+						$append = '';
 
 						if ($row->projectteam1_id == 0)
 						{
@@ -541,7 +541,7 @@ echo HTMLHelper::_('image','administrator/components/com_sportsmanagement/assets
                     </td>
                     <td id="projectteam2_id" class="left" nowrap="">
 						<?php
-						$append = 'style="background-color:white"';
+						$append = '';
 
 						if ($row->projectteam2_id == 0)
 						{
@@ -808,7 +808,7 @@ echo HTMLHelper::_('image','administrator/components/com_sportsmanagement/assets
 						<td class="center">
 							<?php
 
-							$appendselect = 'style="background-color:white" onchange="document.getElementById(\'cb' . $i . '\').checked=true" ';
+							$appendselect = ' onchange="document.getElementById(\'cb' . $i . '\').checked=true" ';
 							echo HTMLHelper::_('select.genericlist', $this->lists['articles'],
 								'content_id' . $row->id, 'class="form-control form-control-inline" size="1" ' . $appendselect, 'value', 'text',
 								$row->content_id
@@ -853,7 +853,7 @@ echo HTMLHelper::_('image','administrator/components/com_sportsmanagement/assets
 						<?php
 						if ($this->projectws->teams_as_referees == 1)
 						{
-							$append = 'style="background-color:white"';
+							$append = '';
 
 							if ($row->projectteam2_id == 0)
 							{
