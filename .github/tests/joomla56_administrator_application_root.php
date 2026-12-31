@@ -1,13 +1,21 @@
 <?php
 /**
- * Resolving the administrator application on the site must not move the site root.
+ * Verify that resolving the administrator application preserves the request URI root.
+ *
+ * @version 5.6.0
+ * @author diddipoeler, ortwin20000
+ * @copyright Copyright (C) diddipoeler
+ * @license GNU General Public License version 2 or later; see LICENSE.txt
  */
+declare(strict_types=1);
+
 namespace Joomla\CMS\Uri {
     final class Uri
     {
-        public static string $path = '/subfolder';
+        public static string $path = '';
 
-        public static function root($pathonly = false, $path = null)
+        /** Simulate the Joomla URI root getter and optional path setter. */
+        public static function root($pathonly = false, $path = null): string
         {
             if ($path !== null) {
                 self::$path = $path;
@@ -25,12 +33,13 @@ namespace Joomla\CMS\Application {
 
     final class AdministratorApplication implements CMSApplicationInterface
     {
+        /** Simulate Joomla initializing the administrator application in a subdirectory. */
         public function __construct()
         {
-            // Joomla does the same: the administrator assumes to live one folder below the site.
-            \Joomla\CMS\Uri\Uri::root(null, '');
+            \Joomla\CMS\Uri\Uri::root(false, '');
         }
 
+        /** Verify the expected Joomla client. */
         public function isClient(string $client): bool
         {
             return $client === 'administrator';
@@ -43,21 +52,36 @@ namespace Joomla\CMS {
     {
         private static ?object $container = null;
 
-        public static function reset(): void
+        /** Reset the container, selecting a normal lookup, failure or invalid service. */
+        public static function reset(string $mode): void
         {
-            self::$container = null;
-        }
-
-        public static function getContainer(): object
-        {
-            return self::$container ??= new class {
+            self::$container = new class($mode) {
                 private ?object $app = null;
 
+                /** Store the requested fixture mode. */
+                public function __construct(private string $mode) {}
+
+                /** Emulate lazy creation, including a failure after mutating the root. */
                 public function get(string $class): object
                 {
+                    if ($this->mode === 'throw') {
+                        \Joomla\CMS\Uri\Uri::root(false, '/changed');
+                        throw new \RuntimeException('Fixture lookup failed');
+                    }
+                    if ($this->mode === 'invalid') {
+                        \Joomla\CMS\Uri\Uri::root(false, '/changed');
+                        return new \stdClass();
+                    }
+
                     return $this->app ??= new $class();
                 }
             };
+        }
+
+        /** Return the isolated service container. */
+        public static function getContainer(): object
+        {
+            return self::$container ?? throw new \LogicException('Reset the test container first.');
         }
     }
 }
@@ -65,24 +89,51 @@ namespace Joomla\CMS {
 namespace {
     \define('_JEXEC', 1);
 
-    // The component has two resolvers. The global helper uses the one in Service.
+    /** Check both URI forms after each resolver call. */
+    function assertRoot(string $expected, string $context): void
+    {
+        if (\Joomla\CMS\Uri\Uri::root(true) !== $expected
+            || \Joomla\CMS\Uri\Uri::root() !== 'http://localhost' . $expected . '/') {
+            throw new \RuntimeException('Unexpected URI root after ' . $context);
+        }
+    }
+
     foreach (['Helper', 'Service'] as $folder) {
         require \dirname(__DIR__, 2) . "/admin/src/$folder/SportsManagementAdministratorApplicationResolver.php";
-
         $resolver = "Diddipoeler\\Component\\SportsManagement\\Administrator\\$folder\\SportsManagementAdministratorApplicationResolver";
 
-        // A new container per resolver, so each one creates the application itself.
-        \Joomla\CMS\Factory::reset();
+        foreach (['', '/subfolder', '/nested/sports'] as $path) {
+            \Joomla\CMS\Uri\Uri::root(false, $path);
+            \Joomla\CMS\Factory::reset('normal');
+            foreach ([1, 2] as $call) {
+                $app = $resolver::resolve();
+                if (!$app->isClient('administrator')) {
+                    throw new \RuntimeException('Wrong Joomla application');
+                }
+                assertRoot($path, "$folder normal lookup $call");
+            }
 
-        foreach ([1, 2] as $call) {
-            $resolver::resolve();
-
-            if (\Joomla\CMS\Uri\Uri::root(true) !== '/subfolder') {
-                \fwrite(STDERR, "Site root changed by the $folder resolver on call $call\n");
-                exit(1);
+            foreach (['throw', 'invalid'] as $mode) {
+                \Joomla\CMS\Factory::reset($mode);
+                $rejected = false;
+                try {
+                    $resolver::resolve();
+                } catch (\RuntimeException $error) {
+                    $rejected = true;
+                    if ($mode === 'throw') {
+                        $cause = $error->getPrevious() ?? $error;
+                        if ($cause->getMessage() !== 'Fixture lookup failed') {
+                            throw new \RuntimeException('Original lookup error was lost', 0, $error);
+                        }
+                    }
+                }
+                if (!$rejected) {
+                    throw new \RuntimeException("$folder accepted a $mode service");
+                }
+                assertRoot($path, "$folder $mode lookup");
             }
         }
     }
 
-    echo "OK\n";
+    echo "Administrator URI root preserved for successful, repeated and failed resolution.\n";
 }
