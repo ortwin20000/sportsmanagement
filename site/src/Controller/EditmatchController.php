@@ -11,7 +11,6 @@ namespace Diddipoeler\Component\SportsManagement\Site\Controller;
 
 \defined('_JEXEC') or die;
 
-use Joomla\CMS\Filter\InputFilter;
 use Diddipoeler\Component\SportsManagement\Administrator\Service\IndividualMatchWriteService;
 use Diddipoeler\Component\SportsManagement\Administrator\Service\IndividualMatchGolfSetupService;
 use Diddipoeler\Component\SportsManagement\Site\Model\EditmatchModel;
@@ -151,8 +150,6 @@ final class EditmatchController extends FormController
             $data['overtime'] = 0;
         }
 
-        $data += $this->editorTabInput();
-
         $saved = $this->editMatchModel($database)->saveDetails($data);
         $close = $saved && $this->getTask() === 'save';
 
@@ -165,52 +162,6 @@ final class EditmatchController extends FormController
         );
 
         return $saved;
-    }
-
-    /**
-     * Read the fields of the remaining editor tabs straight from the POST data, each with the filter its kind needs.
-     * Reading them from the generic POST array would strip the HTML of the two text editors.
-     *
-     * @return array Submitted fields only, so that absent inputs keep their stored value.
-     */
-    private function editorTabInput(): array
-    {
-        $input = $this->input->post;
-        $data = [];
-
-        foreach (['show_report', 'team1_legs', 'team2_legs', 'team1_bonus', 'team2_bonus', 'match_result_detail',
-            'old_match_id', 'new_match_id'] as $name) {
-            $value = $input->get($name, null, 'string');
-
-            if ($value !== null) {
-                $data[$name] = $value;
-            }
-        }
-
-        // Same rules as filter="safehtml" in site/forms/editmatch.xml.
-        $html = InputFilter::getInstance([], [], 1, 1);
-
-        foreach (['preview', 'summary'] as $name) {
-            $value = $input->get($name, null, 'raw');
-
-            if (is_string($value)) {
-                $data[$name] = (string) $html->clean($value, 'html');
-            }
-        }
-
-        $extended = $input->get('extended', null, 'array');
-
-        if (is_array($extended)) {
-            $text = InputFilter::getInstance();
-
-            foreach ($extended as $name => $value) {
-                if (is_string($value)) {
-                    $data['extended'][$name] = (string) $text->clean($value, 'string');
-                }
-            }
-        }
-
-        return $data;
     }
 
     /**
