@@ -346,7 +346,8 @@ final class EditmatchModel extends AdminModel
         ];
 
         foreach (['cancel' => 1, 'count_result' => 1, 'alt_decision' => 1, 'team_won' => 4,
-            'playground_id' => 2147483647, 'overtime' => 2147483647] as $field => $max) {
+            'playground_id' => 2147483647, 'overtime' => 2147483647, 'show_report' => 1,
+            'old_match_id' => 2147483647, 'new_match_id' => 2147483647] as $field => $max) {
             if (!array_key_exists($field, $data)) {
                 continue;
             }
@@ -360,7 +361,8 @@ final class EditmatchModel extends AdminModel
             $record->$field = (int) $value;
         }
 
-        foreach (['cancel_reason' => 32, 'decision_info' => 128] as $field => $max) {
+        foreach (['cancel_reason' => 32, 'decision_info' => 128, 'match_result_detail' => 64,
+            'preview' => 65535, 'summary' => 65535] as $field => $max) {
             if (!array_key_exists($field, $data)) {
                 continue;
             }
@@ -389,7 +391,26 @@ final class EditmatchModel extends AdminModel
             }
         }
 
+        // Empty score details stay NULL, as in the database default.
+        foreach (['team1_legs', 'team2_legs', 'team1_bonus', 'team2_bonus'] as $field) {
+            if (!array_key_exists($field, $data)) {
+                continue;
+            }
+
+            $value = is_string($data[$field]) || is_int($data[$field]) ? trim((string) $data[$field]) : null;
+
+            if ($value === null || ($value !== '' && !preg_match('/^-?[0-9]{1,9}$/D', $value))) {
+                return false;
+            }
+
+            $record->$field = $value === '' ? null : (int) $value;
+        }
+
         try {
+            if (is_array($data['extended'] ?? null)) {
+                $record->extended = $this->mergeExtended($id, $data['extended']);
+            }
+
             // updateNulls=true is intentional: explicit NULL clears an alternative result.
             // Unlike storing a populated Table object, only these properties can be written.
             return $this->authorizedDatabase->updateObject('#__sportsmanagement_match', $record, 'id', true);
@@ -398,6 +419,26 @@ final class EditmatchModel extends AdminModel
             $this->setError(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
             return false;
         }
+    }
+
+    /**
+     * Combine the submitted extended fields with the stored ones, so that values without an input survive.
+     *
+     * @param int $matchId Authorized match ID.
+     * @param array $submitted Filtered values of the extended tab.
+     * @return string JSON as stored in the extended column.
+     */
+    private function mergeExtended(int $matchId, array $submitted): string
+    {
+        $db = $this->authorizedDatabase;
+        $query = $db->createQuery()
+            ->select($db->quoteName('extended'))
+            ->from($db->quoteName('#__sportsmanagement_match'))
+            ->where($db->quoteName('id') . ' = ' . $matchId);
+        $db->setQuery($query);
+        $stored = json_decode((string) $db->loadResult(), true);
+
+        return (string) json_encode(array_replace(is_array($stored) ? $stored : [], $submitted));
     }
 
     /** Only positive decimal IDs within PHP integer range are record keys. */
